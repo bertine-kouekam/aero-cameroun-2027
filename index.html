@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aéro Cameroun 2027 — kit média</title>
+<style>
+  :root{
+    --navy:#17365D; --ink:#0E2340; --sand:#D8C8A8;
+    --paper:#F6F3EC; --line:#DCD5C6; --grey:#5E6579;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:16px/1.55 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+  header{background:var(--navy);color:#fff;padding:34px 26px 30px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header h1{margin:0;font:700 14px/1 Arial,sans-serif;letter-spacing:.32em;color:#D8C8A8}
+  header h2{margin:12px 0 6px;font:700 40px/1.05 Arial,sans-serif;letter-spacing:-.01em}
+  header p{margin:6px 0 0;font-style:italic;color:#C5D2E6;max-width:62ch}
+  main{max-width:1180px;margin:0 auto;padding:30px 26px 70px}
+  section{margin-bottom:46px}
+  h3{font:700 12px/1 Arial,sans-serif;letter-spacing:.22em;color:#9A8757;margin:0 0 6px}
+  h4{font:700 26px/1.2 Arial,sans-serif;margin:0 0 10px}
+  .lead{color:#3C4458;max-width:72ch;margin:0 0 22px}
+  .studio{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}
+  @media(max-width:860px){.studio{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  label{display:block;font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;
+        color:var(--grey);margin:16px 0 7px;text-transform:uppercase}
+  label:first-of-type{margin-top:0}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);
+        border-radius:9px;font:15px/1.3 Georgia,serif;background:#fff;color:var(--ink)}
+  input[type=text]:focus{outline:2px solid #C9B47A;outline-offset:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;
+        padding:7px 13px;font:13px/1 Arial,sans-serif;cursor:pointer;color:#3C4458}
+  .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .file{font:13px/1.4 Arial,sans-serif;color:var(--grey);width:100%}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:999px;
+       padding:13px 26px;font:700 14px/1 Arial,sans-serif;cursor:pointer}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:#3C4458;font-weight:400}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+  canvas{max-width:100%;max-height:72vh;height:auto;width:auto;border-radius:6px;box-shadow:0 10px 30px rgba(23,54,93,.18)}
+  .stage .row{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hint{font:13px/1.5 Arial,sans-serif;color:var(--grey);margin-top:12px}
+  .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .post h5{margin:0 0 4px;font:700 17px/1.3 Arial,sans-serif}
+  .post .who{font:12px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9A8757;margin-bottom:12px}
+  .post pre{white-space:pre-wrap;font:14px/1.6 Georgia,serif;margin:0 0 16px;flex:1;color:#2E3650}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .fact b{display:block;font:700 12px/1 Arial,sans-serif;letter-spacing:.14em;color:#9A8757;margin-bottom:7px;text-transform:uppercase}
+  .sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .sw div{width:62px}
+  .sw i{display:block;height:40px;border-radius:7px;border:1px solid rgba(0,0,0,.08)}
+  .sw span{font:11px/1.6 Arial,sans-serif;color:var(--grey)}
+  footer{border-top:1px solid var(--line);padding:26px;text-align:center;
+         font:13px/1.6 Arial,sans-serif;color:var(--grey)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>KIT MÉDIA</h1>
+    <h2>Aéro Cameroun 2027</h2>
+    <p>Samedi 9 janvier 2027, à Douala. De quoi annoncer votre participation : une bannière à votre nom, des textes prêts à publier, les couleurs et les informations exactes.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h3>GÉNÉRATEUR</h3>
+    <h4>Votre bannière, à votre nom</h4>
+    <p class="lead">Votre nom, votre mention, le format, et c'est prêt. Tout se fabrique dans votre navigateur : ni votre photo ni votre logo ne quittent votre appareil.</p>
+    <div class="studio">
+      <div class="panel">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" value="Bertine Kouekam" maxlength="38">
+
+        <label for="role">Fonction ou entreprise (facultatif)</label>
+        <input type="text" id="role" value="" maxlength="46" placeholder="Laissez vide si vous préférez">
+
+        <label for="tag">Accroche</label>
+        <input type="text" id="tag" value="Faire du Cameroun un acteur majeur de l'aéronautique en Afrique" maxlength="90">
+
+        <label>Mention</label>
+        <div class="chips" id="badges"></div>
+
+        <label>Format</label>
+        <div class="chips" id="formats"></div>
+
+        <label for="photo">Votre photo (facultatif)</label>
+        <input type="file" id="photo" accept="image/*" class="file">
+
+        <label for="logo">Logo de votre entreprise (facultatif)</label>
+        <input type="file" id="logo" accept="image/*" class="file">
+
+        <div class="row" style="margin-top:14px">
+          <button class="btn ghost" id="clearImgs" type="button">Retirer photo et logo</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv" width="1200" height="1200"></canvas>
+        <div class="row">
+          <button class="btn" id="dl" type="button">Télécharger l'image</button>
+          <button class="btn ghost" id="dlAll" type="button">Télécharger tous les formats</button>
+        </div>
+        <p class="hint" id="dim"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>À PUBLIER</h3>
+    <h4>Textes prêts à copier</h4>
+    <p class="lead">Changez ce qui vous ressemble, gardez la date et le nom de la conférence. Le lien de réservation se colle à la fin.</p>
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <section hidden>
+    <h3>LA CONFÉRENCE EN BREF</h3>
+    <h4>Les informations justes</h4>
+    <div class="facts">
+      <div class="fact"><b>Quoi</b>Aéro Cameroun 2027 : enjeux stratégiques et opportunités de croissance pour faire du Cameroun un acteur majeur de l'aéronautique en Afrique.</div>
+      <div class="fact"><b>Quand</b>Samedi 9 janvier 2027, de 11 h à 13 h 30. Accueil à partir de 10 h 30.</div>
+      <div class="fact"><b>Où</b>Douala, Cameroun. La salle est communiquée aux inscrits.</div>
+      <div class="fact"><b>Entrée</b>Sur réservation.</div>
+      <div class="fact"><b>Pour qui</b>Les professionnels du secteur, les jeunes diplômés, les étudiants et les investisseurs.</div>
+      <div class="fact"><b>Mots-clés</b>#AéroCameroun2027 #Aéronautique #Cameroun #Douala #Aviation</div>
+      <div class="fact"><b>Couleurs</b>
+        <div class="sw">
+          <div><i style="background:#17365D"></i><span>17365D</span></div>
+          <div><i style="background:#D8C8A8"></i><span>D8C8A8</span></div>
+          <div><i style="background:#0E2340"></i><span>0E2340</span></div>
+          <div><i style="background:#FFFFFF"></i><span>FFFFFF</span></div>
+        </div>
+      </div>
+      <div class="fact"><b>Photo</b>Piste au crépuscule, Niklas Jonasson, Unsplash — libre d'utilisation.</div>
+    </div>
+  </section>
+</main>
+
+<footer>Aéro Cameroun 2027 — Douala, 9 janvier 2027</footer>
+
+<script>
+(function(){
+  "use strict";
+  var NAVY="#17365D", INK="#0E2340", SAND="#D8C8A8", WHITE="#FFFFFF";
+  var SANS='Arial,"Helvetica Neue",Helvetica,sans-serif';
+
+  var BADGES=[
+    {k:"present", t:"Je serai présent·e", line:"Rejoignez-moi"},
+    {k:"parle",   t:"J'interviens",       line:"Au programme"},
+    {k:"part",    t:"Nous sommes partenaires", line:"Nous y serons"},
+    {k:"orga",    t:"J'organise",         line:"Rendez-vous"},
+    {k:"invite",  t:"Vous y êtes invité·e", line:"Réservez votre place"}
+  ];
+  var FORMATS=[
+    {k:"post",  t:"Post carré",          w:1200, h:1200, lay:"stack", note:"LinkedIn, Facebook, Instagram"},
+    {k:"li",    t:"Post LinkedIn",       w:1200, h:627,  lay:"stack", note:"fil LinkedIn et X"},
+    {k:"fb",    t:"Post Facebook",       w:1200, h:630,  lay:"stack", note:"fil Facebook"},
+    {k:"yt",    t:"Post YouTube",        w:1280, h:720,  lay:"stack", note:"miniature et post communauté"},
+    {k:"story", t:"Story verticale",     w:1080, h:1920, lay:"stack", note:"WhatsApp, TikTok, Instagram"},
+    {k:"cover", t:"Bannière LinkedIn",   w:1584, h:396,  lay:"split", note:"haut de votre profil LinkedIn"},
+    {k:"fbcov", t:"Bannière Facebook",   w:820,  h:312,  lay:"split", note:"couverture d'une page Facebook"},
+    {k:"ytcov", t:"Bannière YouTube",    w:2560, h:1440, lay:"ytcov", note:"bannière de chaîne, zone sûre respectée"},
+    {k:"sky",   t:"Gratte-ciel",         w:160,  h:600,  lay:"ad"   , note:"colonne verticale, sites web"},
+    {k:"super", t:"Super bannière",      w:728,  h:90,   lay:"ad"   , note:"bandeau en haut d'une page"},
+    {k:"board", t:"Panneau d'affichage", w:970,  h:250,  lay:"ad"   , note:"large bandeau publicitaire"},
+    {k:"mpu",   t:"Bannière MPU",        w:300,  h:250,  lay:"ad"   , note:"encart carré dans une page"}
+  ];
+
+  var state={badge:"present", fmt:"post", photo:null, logo:null};
+  var bg=new Image(); bg.src="photo.jpg"; var bgReady=false;
+  bg.onload=function(){ bgReady=true; draw(); };
+  bg.onerror=function(){ bgReady=false; draw(); };
+
+  var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+  var nom=document.getElementById("nom"), role=document.getElementById("role");
+  var tag=document.getElementById("tag");
+
+  function mkChips(id,list,key){
+    var box=document.getElementById(id);
+    list.forEach(function(o){
+      var b=document.createElement("button");
+      b.className="chip"; b.type="button"; b.textContent=o.t;
+      b.setAttribute("aria-pressed",String(state[key]===o.k));
+      b.onclick=function(){
+        state[key]=o.k;
+        Array.prototype.forEach.call(box.children,function(c){c.setAttribute("aria-pressed","false");});
+        b.setAttribute("aria-pressed","true"); draw();
+      };
+      box.appendChild(b);
+    });
+  }
+  mkChips("badges",BADGES,"badge");
+  mkChips("formats",FORMATS,"fmt");
+  function fmt(){ for(var i=0;i<FORMATS.length;i++) if(FORMATS[i].k===state.fmt) return FORMATS[i]; return FORMATS[0]; }
+  function badge(){ for(var i=0;i<BADGES.length;i++) if(BADGES[i].k===state.badge) return BADGES[i]; return BADGES[0]; }
+
+  function txt(c,t,x,y,size,color,weight,track,align){
+    c.save(); c.fillStyle=color; c.font=(weight||"700")+" "+size+"px "+SANS;
+    c.textBaseline="alphabetic"; c.textAlign="left";
+    var w;
+    if(track){
+      var cx=0,i; for(i=0;i<t.length;i++) cx+=c.measureText(t[i]).width+track; w=cx-track;
+      var sx=(align==="right")?x-w:x; cx=sx;
+      for(i=0;i<t.length;i++){ c.fillText(t[i],cx,y); cx+=c.measureText(t[i]).width+track; }
+    } else {
+      w=c.measureText(t).width;
+      c.fillText(t,(align==="right")?x-w:x,y);
+    }
+    c.restore(); return w;
+  }
+  function wTxt(c,t,size,weight,track){
+    c.save(); c.font=(weight||"700")+" "+size+"px "+SANS;
+    var w;
+    if(track){ var cx=0; for(var i=0;i<t.length;i++) cx+=c.measureText(t[i]).width+track; w=cx-track; }
+    else w=c.measureText(t).width;
+    c.restore(); return w;
+  }
+
+  // Avion de ligne vu de dessus — silhouette dessinée pour Aéro Cameroun 2027
+  function plane(c,cx,cy,s,a,color){
+    c.save(); c.translate(cx,cy); c.rotate(a); c.scale(s/100,s/100); c.fillStyle=color;
+    function wing(g){
+      c.beginPath(); c.moveTo(g*11,-18); c.lineTo(g*104,36);
+      c.bezierCurveTo(g*112,41,g*112,47,g*103,47); c.lineTo(g*10,30); c.closePath(); c.fill();
+    }
+    function stab(g){
+      c.beginPath(); c.moveTo(g*10,56); c.lineTo(g*44,76);
+      c.bezierCurveTo(g*49,79,g*49,84,g*42,84); c.lineTo(g*9,74); c.closePath(); c.fill();
+    }
+    wing(1); wing(-1); stab(1); stab(-1);
+    c.beginPath();
+    c.moveTo(0,-96); c.bezierCurveTo(7,-80,12,-52,13,-22); c.lineTo(13,46);
+    c.bezierCurveTo(13,66,10,82,7,92); c.bezierCurveTo(6,96,3,98,0,98);
+    c.bezierCurveTo(-3,98,-6,96,-7,92); c.bezierCurveTo(-10,82,-13,66,-13,46);
+    c.lineTo(-13,-22); c.bezierCurveTo(-12,-52,-7,-80,0,-96); c.closePath(); c.fill();
+    c.restore();
+  }
+
+  function cover(c,im,x,y,w,h){
+    var k=Math.max(w/im.width,h/im.height);
+    var dw=im.width*k, dh=im.height*k;
+    c.drawImage(im, x+(w-dw)/2, y+(h-dh)*0.42, dw, dh);
+  }
+
+  function photoBand(c,W,bh,s){
+    c.save(); c.beginPath(); c.rect(0,0,W,bh); c.clip();
+    if(bgReady) cover(c,bg,0,0,W,bh);
+    else { c.fillStyle="#1A2B44"; c.fillRect(0,0,W,bh); }
+    var g=c.createLinearGradient(0,0,W*0.78,0);
+    g.addColorStop(0,"rgba(10,22,40,.82)"); g.addColorStop(0.55,"rgba(10,22,40,.36)");
+    g.addColorStop(1,"rgba(10,22,40,0)");
+    c.fillStyle=g; c.fillRect(0,0,W,bh);
+    c.restore();
+  }
+
+  // texte qui tient dans une largeur : on réduit puis on coupe en lignes
+  function fitLines(c,text,maxw,size,weight,maxLines){
+    var ML=maxLines||2, sz=size, best=null;
+    while(sz>6){
+      c.font=(weight||"700")+" "+sz+"px "+SANS;
+      var words=text.split(" "), lines=[], cur="";
+      for(var i=0;i<words.length;i++){
+        var tr=cur?cur+" "+words[i]:words[i];
+        if(c.measureText(tr).width<=maxw) cur=tr;
+        else { if(cur) lines.push(cur); cur=words[i]; }
+      }
+      if(cur) lines.push(cur);
+      var ok=true;
+      for(var j=0;j<lines.length;j++) if(c.measureText(lines[j]).width>maxw) ok=false;
+      if(ok){ best={size:sz,lines:lines}; if(lines.length<=ML) return best; }
+      sz-=Math.max(1,Math.round(sz*0.07));
+    }
+    return best||{size:sz,lines:[text]};
+  }
+
+  function roundRect(c,x,y,w,h,r){
+    c.beginPath();
+    c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+    c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    c.lineTo(x+r,y+h); c.quadraticCurveTo(x,y+h,x,y+h-r);
+    c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+  }
+
+  function avatar(c,cx,cy,r){
+    if(!state.photo) return false;
+    c.save(); c.beginPath(); c.arc(cx,cy,r,0,6.3); c.clip();
+    var im=state.photo, k=Math.max(2*r/im.width,2*r/im.height);
+    c.drawImage(im,cx-im.width*k/2,cy-im.height*k/2,im.width*k,im.height*k);
+    c.restore();
+    c.save(); c.strokeStyle=WHITE; c.lineWidth=r*0.09;
+    c.beginPath(); c.arc(cx,cy,r,0,6.3); c.stroke(); c.restore();
+    return true;
+  }
+
+  // bloc "Aéro Cameroun 2027 + date", aligné à droite
+  function lockup(c,rx,cy,s){
+    var ws=wTxt(c,"AÉRO CAMEROUN",34*s,"700",1.5*s);
+    mark(c,rx-ws-36*s,cy+6*s,52*s);
+    txt(c,"AÉRO CAMEROUN",rx,cy-6*s,34*s,NAVY,"700",1.5*s,"right");
+    txt(c,"2027",rx,cy+34*s,34*s,NAVY,"700",2*s,"right");
+    var wy=wTxt(c,"2027",34*s,"700",2*s);
+    c.save(); c.strokeStyle="rgba(23,54,93,.45)"; c.lineWidth=1.6*s;
+    c.beginPath(); c.moveTo(rx-ws,cy+48*s); c.lineTo(rx,cy+48*s); c.stroke(); c.restore();
+    txt(c,"Samedi 9 janvier 2027   ·   Douala",rx,cy+76*s,18*s,NAVY,"400",0,"right");
+    return wy;
+  }
+
+  function card(c,x,y,w,h,s){
+    c.save();
+    c.fillStyle=WHITE; roundRect(c,x,y,w,h,h*0.22); c.fill();
+    c.restore();
+    var n=(nom.value||"").trim(), r=(role.value||"").trim();
+    var cy=y+h/2;
+    if(state.logo){
+      var im=state.logo, pad=h*0.18;
+      var k=Math.min((w-2*pad)/im.width,(h-2*pad)/im.height);
+      c.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);
+      return;
+    }
+    c.save(); c.textAlign="center";
+    if(n&&r){
+      c.fillStyle=NAVY; c.font="700 "+(26*s)+"px "+SANS; c.fillText(n,x+w/2,cy-2*s);
+      c.fillStyle="rgba(23,54,93,.72)"; c.font="400 "+(18*s)+"px "+SANS; c.fillText(r,x+w/2,cy+26*s);
+    } else if(n){
+      c.fillStyle=NAVY; c.font="700 "+(28*s)+"px "+SANS; c.fillText(n,x+w/2,cy+10*s);
+    }
+    c.restore();
+  }
+
+  function tagline(c,x,y,maxw,size,color,maxLines){
+    var t=(tag.value||"").trim(); if(!t) return 0;
+    var fit=fitLines(c,t,maxw,size,"400");
+    var n=Math.min(fit.lines.length,maxLines||2);
+    for(var i=0;i<n;i++) txt(c,fit.lines[i],x,y+i*fit.size*1.22,fit.size,color,"400",0);
+    return n*fit.size*1.22;
+  }
+
+  function draw(){
+    var f=fmt(), W=f.w, H=f.h;
+    var R=Math.max(1,Math.min(4,Math.floor(2600/W)));
+    while(R>1 && W*R*H*R>9000000) R--;
+    cv.width=W*R; cv.height=H*R;
+    cv.style.maxWidth=Math.min(560,W*2)+"px";
+    ctx.setTransform(R,0,0,R,0,0);
+    document.getElementById("dim").textContent=f.t+" — "+W+" × "+H+" px. "+f.note+".";
+    ctx.clearRect(0,0,W,H);
+    if(f.lay==="ytcov") drawYt(f,W,H);
+    else if(f.lay==="ad") drawAd(f,W,H);
+    else if(f.lay==="split") drawSplit(f,W,H);
+    else drawStack(f,W,H);
+  }
+
+  function drawStack(f,W,H){
+    var b=badge();
+    var SP={post:0.68, li:0.62, fb:0.62, yt:0.64, story:0.70, sky:0.80, mpu:0.62};
+    var SC={post:1, li:0.88, fb:0.88, yt:0.92, story:1.10, sky:0.30, mpu:0.33};
+    var split=H*(SP[f.k]||0.65), s=(W/1200)*(SC[f.k]||1);
+    if(f.k==="story") s=W/1080*1.12;
+    if(f.k==="sky") s=0.30; if(f.k==="mpu") s=0.34;
+
+    photoBand(ctx,W,split,s);
+    ctx.fillStyle=SAND; ctx.fillRect(0,split,W,H-split);
+
+    var x=Math.round(Math.max(14,58*s*1.3));
+    var small=(f.k==="sky"||f.k==="mpu");
+    var hasTag=(tag.value||"").trim()!=="";
+    var fit=fitLines(ctx,b.t,W-2*x,(small?34:56)*s,"700");
+    var ty=split-(small?16*s:(hasTag?108*s:60*s))-(fit.lines.length-1)*fit.size*1.08;
+    if(!small){
+      txt(ctx,b.line.toUpperCase(),x,ty-fit.size*0.95,15*s,"rgba(255,255,255,.88)","700",5*s);
+    }
+    for(var i=0;i<fit.lines.length;i++)
+      txt(ctx,fit.lines[i],x,ty+i*fit.size*1.08,fit.size,WHITE,"700",0);
+    var afterY=ty+(fit.lines.length-1)*fit.size*1.08;
+    if(!small && hasTag)
+      tagline(ctx,x,afterY+fit.size*0.78,W-2*x-(f.k==="story"?0:40*s),fit.size*0.40,"rgba(255,255,255,.90)",2);
+
+    var bandH=H-split, cy=split+bandH/2;
+    if(small){ lockupSmall(ctx,W/2,cy,s,W-2*x); return; }
+
+    var used=x;
+    if(avatar(ctx,x+bandH*0.30,cy,bandH*0.30)) used=x+bandH*0.62;
+    var lockW=wTxt(ctx,"AÉRO CAMEROUN",34*s,"700",1.5*s)+46*s;
+    var rx=W-x;
+    lockup(ctx,rx,cy,s);
+    var cardX=used+(used>x?26*s:0), avail=(rx-lockW-36*s)-cardX;
+    var cardH=Math.min(bandH*0.62,104*s);
+    var n=(nom.value||"").trim(), ro=(role.value||"").trim();
+    var need=Math.max(wTxt(ctx,n,ro?26*s:28*s,"700",0), ro?wTxt(ctx,ro,18*s,"400",0):0)+62*s;
+    var cardW=state.logo?Math.min(avail,220*s):Math.min(avail,Math.max(need,200*s));
+    if(avail>150*s && (n||state.logo)) card(ctx,cardX,cy-cardH/2,cardW,cardH,s);
+  }
+
+  // photo à gauche, bloc sable à droite
+  function drawSplit(f,W,H){
+    var b=badge();
+    var SC={cover:W/1584*0.80, fbcov:W/820*0.42, super:W/728*0.26, board:W/970*0.34};
+    var s=SC[f.k]||0.5;
+    var sandW=Math.round(W*(f.k==="super"?0.40:(f.k==="fbcov"?0.42:0.38)));
+    var photoW=W-sandW;
+
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,photoW,H); ctx.clip();
+    if(bgReady) cover(ctx,bg,0,0,photoW,H); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,0,photoW,H); }
+    var g=ctx.createLinearGradient(0,0,photoW*0.9,0);
+    g.addColorStop(0,"rgba(10,22,40,.80)"); g.addColorStop(1,"rgba(10,22,40,.05)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,photoW,H);
+    ctx.restore();
+
+    ctx.fillStyle=SAND; ctx.fillRect(photoW,0,sandW,H);
+
+    var x=Math.round(Math.max(12,34*s));
+    var maxw=photoW-2*x;
+    var hasTag=(tag.value||"").trim()!=="";
+    var fit=fitLines(ctx,b.t,maxw,44*s,"700");
+    var line=(H>160);
+    var blockH=fit.lines.length*fit.size*1.1+(line?26*s:0)+(hasTag?fit.size*0.95:0);
+    var ty=H/2-blockH/2+fit.size*0.82;
+    if(line){ txt(ctx,b.line.toUpperCase(),x,ty-fit.size*0.92,13*s,"rgba(255,255,255,.86)","700",4*s); }
+    for(var i=0;i<fit.lines.length;i++)
+      txt(ctx,fit.lines[i],x,ty+i*fit.size*1.1,fit.size,WHITE,"700",0);
+    var lastY=ty+(fit.lines.length-1)*fit.size*1.1;
+    if(hasTag)
+      tagline(ctx,x,lastY+fit.size*0.80,maxw,fit.size*0.42,"rgba(255,255,255,.92)",H>160?2:1);
+
+    lockupSmall(ctx,photoW+sandW/2,H/2,s,sandW-24*s);
+  }
+
+  // bannière YouTube : photo plein cadre, tout le contenu dans la zone sûre 1546 x 423
+  function drawYt(f,W,H){
+    var b=badge(), s=W/1584*0.78;
+    var sw=1546, sh=423, sx=(W-sw)/2, sy=(H-sh)/2;
+
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
+    if(bgReady) cover(ctx,bg,0,0,W,H); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,0,W,H); }
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"rgba(10,22,40,.25)"); g.addColorStop(0.5,"rgba(10,22,40,.08)");
+    g.addColorStop(1,"rgba(10,22,40,.35)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.restore();
+
+    ctx.fillStyle=SAND; ctx.fillRect(0,sy,W,sh);
+
+    var pad=70*s, cy=sy+sh/2;
+    var fit=fitLines(ctx,b.t,sw*0.46,62*s,"700");
+    var ty=cy-((fit.lines.length-1)*fit.size*1.1)/2+fit.size*0.34;
+    txt(ctx,b.line.toUpperCase(),sx+pad,ty-fit.size*1.0,19*s,"rgba(23,54,93,.70)","700",5*s);
+    for(var i=0;i<fit.lines.length;i++)
+      txt(ctx,fit.lines[i],sx+pad,ty+i*fit.size*1.1,fit.size,NAVY,"700",0);
+
+    var lastY=ty+(fit.lines.length-1)*fit.size*1.1;
+    tagline(ctx,sx+pad,lastY+fit.size*0.72,sw*0.46,fit.size*0.36,"rgba(23,54,93,.78)",2);
+
+    lockup(ctx,sx+sw-pad,cy,s*1.25);
+
+    var n=(nom.value||"").trim();
+    if(n) txt(ctx,n,sx+pad,sy+sh-26*s,22*s,"rgba(23,54,93,.80)","400",0);
+  }
+
+  // la marque dans son cadre : carré marine, avion blanc
+  function mark(c,cx,cy,sz){
+    c.save();
+    roundRect(c,cx-sz/2,cy-sz/2,sz,sz,sz*0.17);
+    c.fillStyle=NAVY; c.fill();
+    plane(c,cx,cy,sz*0.30,0,WHITE);
+    c.restore();
+  }
+  function txtC(c,t,cx,y,size,color,weight,track){
+    var w=wTxt(c,t,size,weight,track);
+    txt(c,t,cx-w/2,y,size,color,weight,track);
+    return w;
+  }
+  var FACTS="ENTRÉE SUR RÉSERVATION";
+  var DATEL="SAMEDI 9 JANVIER 2027";
+
+  // ───── formats publicitaires, à la manière des encarts de salon
+  function drawAd(f,W,H){
+    if(f.k==="sky") return drawSky(W,H);
+    if(f.k==="mpu") return drawMpu(W,H);
+    return drawStrip(f,W,H);
+  }
+
+  function drawSky(W,H){
+    var u=W/160, t=(tag.value||"").trim();
+    ctx.fillStyle=SAND; ctx.fillRect(0,0,W,H);
+    mark(ctx,W/2,52*u,50*u);
+    var fw=fitLines(ctx,"AÉRO CAMEROUN",W-18*u,17*u,"700",2);
+    var y=96*u;
+    for(var i=0;i<fw.lines.length;i++){ txtC(ctx,fw.lines[i],W/2,y,fw.size,NAVY,"700",0.6*u); y+=fw.size*1.12; }
+    txtC(ctx,"2027",W/2,y+2*u,22*u,NAVY,"700",1.5*u); y+=30*u;
+
+    var py=H*0.47, ph=H*0.25;
+    ctx.save(); ctx.beginPath(); ctx.rect(0,py,W,ph); ctx.clip();
+    if(bgReady) cover(ctx,bg,0,py,W,ph); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,py,W,ph); }
+    ctx.restore();
+
+    if(t){
+      var ft=fitLines(ctx,t,W-16*u,13*u,"700",6);
+      var ty=y+16*u;
+      for(var j=0;j<ft.lines.length && ty<py-6*u;j++){ txtC(ctx,ft.lines[j],W/2,ty,ft.size,NAVY,"700",0); ty+=ft.size*1.2; }
+    }
+    var by=py+ph;
+    ctx.fillStyle=SAND; ctx.fillRect(0,by,W,H-by);
+    txtC(ctx,DATEL,W/2,by+26*u,11*u,NAVY,"700",0.4*u);
+    txtC(ctx,"DOUALA, CAMEROUN",W/2,by+42*u,11*u,"rgba(23,54,93,.80)","400",0.4*u);
+    ctx.fillStyle=NAVY; ctx.fillRect(0,H-34*u,W,34*u);
+    txtC(ctx,FACTS,W/2,H-13*u,9.5*u,WHITE,"700",0.8*u);
+  }
+
+  function drawMpu(W,H){
+    var u=W/300, t=(tag.value||"").trim();
+    var top=46*u, bot=H-46*u;
+    ctx.save(); ctx.beginPath(); ctx.rect(0,top,W,bot-top); ctx.clip();
+    if(bgReady) cover(ctx,bg,0,top,W,bot-top); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,top,W,bot-top); }
+    var g=ctx.createLinearGradient(0,top,0,bot);
+    g.addColorStop(0,"rgba(10,22,40,.55)"); g.addColorStop(1,"rgba(10,22,40,.20)");
+    ctx.fillStyle=g; ctx.fillRect(0,top,W,bot-top);
+    ctx.restore();
+
+    ctx.fillStyle=SAND; ctx.fillRect(0,0,W,top); ctx.fillRect(0,bot,W,H-bot);
+    mark(ctx,26*u,top/2,30*u);
+    txt(ctx,"9 JANVIER 2027  ·  DOUALA",W-14*u,top/2+4*u,11*u,NAVY,"700",0.5*u,"right");
+
+    if(t){
+      var ft=fitLines(ctx,t,W-28*u,17*u,"700",3);
+      var ty=top+30*u;
+      for(var i=0;i<ft.lines.length;i++){ txt(ctx,ft.lines[i],14*u,ty,ft.size,WHITE,"700",0); ty+=ft.size*1.18; }
+    }
+    txtC(ctx,"AÉRO CAMEROUN 2027",W/2,bot+20*u,14*u,NAVY,"700",0.8*u);
+    txtC(ctx,FACTS,W/2,bot+36*u,10*u,"rgba(23,54,93,.80)","700",0.8*u);
+  }
+
+  function drawStrip(f,W,H){
+    var big=(f.k==="board"), u=big?(W/970):(W/728);
+    var P=big?{pad:26,ms:62,word:25,strap:23,date:14,facts:12}
+             :{pad:12,ms:36,word:14,strap:14,date:9.5,facts:8.5};
+    var sandW=Math.round(W*(big?0.34:0.33));
+    var t=(tag.value||"").trim();
+
+    ctx.save(); ctx.beginPath(); ctx.rect(sandW,0,W-sandW,H); ctx.clip();
+    if(bgReady) cover(ctx,bg,sandW,0,W-sandW,H); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(sandW,0,W-sandW,H); }
+    var g=ctx.createLinearGradient(sandW,0,W,0);
+    g.addColorStop(0,"rgba(10,22,40,.76)"); g.addColorStop(0.75,"rgba(10,22,40,.18)");
+    ctx.fillStyle=g; ctx.fillRect(sandW,0,W-sandW,H);
+    ctx.restore();
+
+    ctx.fillStyle=SAND; ctx.fillRect(0,0,sandW,H);
+    var mx=P.pad*u+P.ms*u/2;
+    mark(ctx,mx,H/2,P.ms*u);
+    var wx=mx+P.ms*u/2+10*u, ww=sandW-wx-P.pad*u;
+    var fw=fitLines(ctx,"AÉRO CAMEROUN",ww,P.word*u,"700");
+    var wy=H/2-(fw.lines.length*fw.size*1.08)/2+fw.size*0.80;
+    for(var i=0;i<fw.lines.length;i++){ txt(ctx,fw.lines[i],wx,wy+i*fw.size*1.08,fw.size,NAVY,"700",0.5*u); }
+    txt(ctx,"2027",wx,wy+fw.lines.length*fw.size*1.08,fw.size,NAVY,"700",1.2*u);
+
+    var x=sandW+P.pad*u*1.4, maxw=(W-x)-P.pad*u*1.4;
+    if(t){
+      var ft=fitLines(ctx,t,maxw*0.82,P.strap*u,"700",big?3:2);
+      var th=ft.lines.length*ft.size*1.14;
+      var ty=H/2-th/2+ft.size*0.78-(big?6*u:3*u);
+      for(var j=0;j<ft.lines.length;j++) txt(ctx,ft.lines[j],x,ty+j*ft.size*1.14,ft.size,WHITE,"700",0);
+      txt(ctx,DATEL+"  ·  DOUALA",x,ty+th+P.date*u*0.5,P.date*u,"rgba(255,255,255,.88)","700",1.2*u);
+    }
+    txt(ctx,FACTS,W-P.pad*u,H-P.pad*u*0.55,P.facts*u,"rgba(255,255,255,.82)","700",1*u,"right");
+  }
+
+  // bloc marque centré, pour les petits formats et la colonne sable
+  function lockupSmall(c,cx,cy,s,maxw){
+    var t1="AÉRO CAMEROUN", sz=26*s;
+    while(wTxt(c,t1,sz,"700",1.2*s)>maxw && sz>7) sz-=1;
+    c.save(); c.textAlign="center"; c.restore();
+    var w1=wTxt(c,t1,sz,"700",1.2*s);
+    var w2=wTxt(c,"2027",sz*1.05,"700",1.6*s);
+    mark(c,cx-w1/2-sz*0.95,cy+sz*0.30,sz*1.45);
+    txt(c,t1,cx-w1/2,cy-sz*0.25,sz,NAVY,"700",1.2*s);
+    txt(c,"2027",cx-w2/2,cy+sz*0.95,sz*1.05,NAVY,"700",1.6*s);
+    var dl="Samedi 9 janvier 2027  ·  Douala", dz=sz*0.46;
+    while(wTxt(c,dl,dz,"400",0)>maxw && dz>6) dz-=0.5;
+    txt(c,dl,cx-wTxt(c,dl,dz,"400",0)/2,cy+sz*1.95,dz,"rgba(23,54,93,.85)","400",0);
+  }
+
+  function loadInto(input,key){
+    document.getElementById(input).addEventListener("change",function(e){
+      var f=e.target.files&&e.target.files[0]; if(!f) return;
+      var r=new FileReader();
+      r.onload=function(){ var im=new Image(); im.onload=function(){ state[key]=im; draw(); }; im.src=r.result; };
+      r.readAsDataURL(f);
+    });
+  }
+  loadInto("photo","photo"); loadInto("logo","logo");
+  document.getElementById("clearImgs").onclick=function(){
+    state.photo=null; state.logo=null;
+    document.getElementById("photo").value=""; document.getElementById("logo").value=""; draw();
+  };
+  nom.addEventListener("input",draw); role.addEventListener("input",draw); tag.addEventListener("input",draw);
+
+  var saver=null;
+  if(window.claude&&window.claude.use){
+    try{ window.claude.use("downloads").then(function(d){saver=d;},function(){}); }catch(e){}
+  }
+  function fileName(f){
+    var n=((nom.value||"Aero").trim()||"Aero").replace(/[^A-Za-zÀ-ÿ0-9]+/g,"_");
+    return "Aero_Cameroun_2027_"+f.k+"_"+n+".png";
+  }
+  function exportCanvas(f){
+    if(cv.width===f.w && cv.height===f.h) return cv;
+    var out=document.createElement("canvas"); out.width=f.w; out.height=f.h;
+    var o=out.getContext("2d");
+    o.imageSmoothingEnabled=true; o.imageSmoothingQuality="high";
+    o.drawImage(cv,0,0,f.w,f.h);
+    return out;
+  }
+  function linkSave(name,el){
+    var a=document.createElement("a"); a.download=name; a.href=el.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function save(f){
+    var name=fileName(f), el=exportCanvas(f);
+    if(saver&&saver.save&&el.toBlob){
+      el.toBlob(function(b){
+        if(!b) return linkSave(name,el);
+        saver.save({filename:name,data:b}).catch(function(){ linkSave(name,el); });
+      },"image/png");
+    } else linkSave(name,el);
+  }
+  document.getElementById("dl").onclick=function(){ save(fmt()); };
+  document.getElementById("dlAll").onclick=function(){
+    var keep=state.fmt,i=0;
+    (function next(){
+      if(i>=FORMATS.length){ state.fmt=keep; draw(); return; }
+      state.fmt=FORMATS[i].k; draw(); save(FORMATS[i]); i++;
+      setTimeout(next,500);
+    })();
+  };
+
+  var POSTS=[
+    {who:"Participant",h:"J'y serai",t:"Le samedi 9 janvier 2027, je serai à Douala pour Aéro Cameroun 2027.\n\nUne matinée pour parler sans détour de l'avenir de l'aéronautique camerounaise : les enjeux du secteur, les opportunités d'investissement, les métiers et ceux qui les exercent.\n\nDans la salle : des professionnels, de jeunes diplômés, des étudiants et des investisseurs.\n\nOn s'y retrouve ?\n\n#AéroCameroun2027 #Aéronautique #Cameroun #Douala"},
+    {who:"Intervenant",h:"Je prends la parole",t:"J'interviendrai le samedi 9 janvier 2027 à Aéro Cameroun 2027, à Douala.\n\nLe thème de la matinée : comment faire du Cameroun un acteur majeur de l'aéronautique en Afrique. J'y parlerai de [votre sujet], et j'attends surtout les questions de la salle — c'est souvent là que les vraies conversations commencent.\n\nDe 11 h à 13 h 30. Entrée sur réservation.\n\n#AéroCameroun2027 #Aéronautique #Cameroun"},
+    {who:"Partenaire",h:"Nous soutenons",t:"[Votre entreprise] est partenaire d'Aéro Cameroun 2027, le samedi 9 janvier 2027 à Douala.\n\nUne matinée consacrée à une question simple : que faut-il pour que le Cameroun compte dans l'aéronautique africaine ? Professionnels, jeunes diplômés, étudiants et investisseurs seront dans la salle.\n\nNous y serons. Venez nous y retrouver.\n\n#AéroCameroun2027 #Aéronautique #Cameroun #Douala"},
+    {who:"Relais",h:"Partager l'information",t:"À tous ceux que l'aéronautique intéresse au Cameroun : Aéro Cameroun 2027 se tient le samedi 9 janvier 2027 à Douala, de 11 h à 13 h 30.\n\nAu programme : les enjeux du secteur, l'investissement, les métiers et leurs parcours, et une table ronde de professionnels.\n\nL'entrée se fait sur réservation. Faites tourner.\n\n#AéroCameroun2027 #Cameroun #Douala"},
+    {who:"In English",h:"Attending",t:"On Saturday 9 January 2027 I'll be in Douala for Aéro Cameroun 2027.\n\nOne morning, one question: what will it take for Cameroon to become a major player in African aviation? Industry professionals, graduates, students and investors in the room.\n\n11 am to 1.30 pm. Admission by registration.\n\n#AeroCameroon2027 #Aviation #Cameroon #Douala"}
+  ];
+  var pbox=document.getElementById("posts");
+  POSTS.forEach(function(p){
+    var d=document.createElement("div"); d.className="post";
+    var w=document.createElement("div"); w.className="who"; w.textContent=p.who;
+    var h=document.createElement("h5"); h.textContent=p.h;
+    var pre=document.createElement("pre"); pre.textContent=p.t;
+    var b=document.createElement("button"); b.className="btn ghost"; b.type="button"; b.textContent="Copier le texte";
+    b.onclick=function(){
+      var done=function(){ b.textContent="Copié"; setTimeout(function(){b.textContent="Copier le texte";},1600); };
+      function fallback(){
+        var ta=document.createElement("textarea"); ta.value=p.t; document.body.appendChild(ta);
+        ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done();
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(p.t).then(done,fallback);
+      else fallback();
+    };
+    d.appendChild(w); d.appendChild(h); d.appendChild(pre); d.appendChild(b);
+    pbox.appendChild(d);
+  });
+
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
+</body>
+</html>
