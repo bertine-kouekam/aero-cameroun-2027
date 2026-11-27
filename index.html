@@ -152,11 +152,11 @@
   var SANS='Arial,"Helvetica Neue",Helvetica,sans-serif';
 
   var BADGES=[
-    {k:"present", t:"Je serai présent·e", line:"Rejoignez-moi"},
-    {k:"parle",   t:"J'interviens",       line:"Au programme"},
-    {k:"part",    t:"Nous sommes partenaires", line:"Nous y serons"},
-    {k:"orga",    t:"J'organise",         line:"Rendez-vous"},
-    {k:"invite",  t:"Vous y êtes invité·e", line:"Réservez votre place"}
+    {k:"present", t:"Je serai présent·e", line:"Rejoignez-moi", tone:"photo"},
+    {k:"parle",   t:"J'interviens",       line:"Au programme",  tone:"badge"},
+    {k:"part",    t:"Nous sommes partenaires", line:"Nous y serons", tone:"logo"},
+    {k:"orga",    t:"J'organise",         line:"Rendez-vous",   tone:"navy"},
+    {k:"invite",  t:"Vous y êtes invité·e", line:"Réservez votre place", tone:"invert"}
   ];
   var FORMATS=[
     {k:"post",  t:"Post carré",          w:1200, h:1200, lay:"stack", note:"LinkedIn, Facebook, Instagram"},
@@ -358,29 +358,103 @@
   }
 
   function drawStack(f,W,H){
-    var b=badge();
+    var b=badge(), tone=b.tone||"photo";
     var SP={post:0.68, li:0.62, fb:0.62, yt:0.64, story:0.70, sky:0.80, mpu:0.62};
     var SC={post:1, li:0.88, fb:0.88, yt:0.92, story:1.10, sky:0.30, mpu:0.33};
     var split=H*(SP[f.k]||0.65), s=(W/1200)*(SC[f.k]||1);
     if(f.k==="story") s=W/1080*1.12;
     if(f.k==="sky") s=0.30; if(f.k==="mpu") s=0.34;
+    var small=(f.k==="sky"||f.k==="mpu");
+    var x=Math.round(Math.max(14,58*s*1.3));
+    var hasTag=(tag.value||"").trim()!=="";
+    var n=(nom.value||"").trim(), ro=(role.value||"").trim();
 
+    // ── J'organise : bloc marine, sans photo
+    if(tone==="navy" && !small){
+      ctx.fillStyle="#0E2340"; ctx.fillRect(0,0,W,H);
+      var gg=ctx.createLinearGradient(0,0,W,H);
+      gg.addColorStop(0,"rgba(23,54,93,.85)"); gg.addColorStop(1,"rgba(8,18,38,.95)");
+      ctx.fillStyle=gg; ctx.fillRect(0,0,W,H);
+      markLight(ctx,W/2,H*0.26,170*s);
+      var fo=fitLines(ctx,b.t,W-2*x,66*s,"700",2);
+      var oy=H*0.40;
+      for(var i0=0;i0<fo.lines.length;i0++)
+        txt(ctx,fo.lines[i0],W/2,oy+i0*fo.size*1.1,fo.size,SAND,"700",0,"ma");
+      if(hasTag){
+        var ftg=fitLines(ctx,(tag.value||"").trim(),W*0.74,26*s,"400",3);
+        var tyg=oy+fo.lines.length*fo.size*1.1+16*s;
+        for(var i1=0;i1<ftg.lines.length;i1++)
+          txt(ctx,ftg.lines[i1],W/2,tyg+i1*ftg.size*1.3,ftg.size,"rgba(255,255,255,.80)","400",0,"ma");
+      }
+      ctx.fillStyle=SAND; ctx.fillRect(0,H-H*0.17,W,H*0.17);
+      var cyn=H-H*0.085;
+      if(avatar(ctx,x+H*0.055,cyn,H*0.055)){}
+      lockup(ctx,W-x,cyn,s*0.92);
+      if(n) txt(ctx,n,x+(state.photo?H*0.13:0),cyn+8*s,30*s,NAVY,"700",0);
+      return;
+    }
+
+    // ── Vous y êtes invité·e : sable en haut, photo en bas
+    if(tone==="invert" && !small){
+      var sh=H*0.56;
+      ctx.fillStyle=SAND; ctx.fillRect(0,0,W,sh);
+      ctx.save(); ctx.beginPath(); ctx.rect(0,sh,W,H-sh); ctx.clip();
+      if(bgReady) cover(ctx,bg,0,sh,W,H-sh); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,sh,W,H-sh); }
+      var g2=ctx.createLinearGradient(0,sh,W*0.8,sh);
+      g2.addColorStop(0,"rgba(10,22,40,.80)"); g2.addColorStop(1,"rgba(10,22,40,.15)");
+      ctx.fillStyle=g2; ctx.fillRect(0,sh,W,H-sh); ctx.restore();
+
+      mark(ctx,x+40*s,H*0.12,80*s);
+      var fi2=fitLines(ctx,b.t,W-2*x,62*s,"700",2);
+      var iy=H*0.26;
+      txt(ctx,b.line.toUpperCase(),x,iy-fi2.size*0.95,15*s,"rgba(23,54,93,.65)","700",5*s);
+      for(var i2=0;i2<fi2.lines.length;i2++)
+        txt(ctx,fi2.lines[i2],x,iy+i2*fi2.size*1.1,fi2.size,NAVY,"700",0);
+      if(hasTag) tagline(ctx,x,iy+fi2.lines.length*fi2.size*1.1+10*s,W-2*x,fi2.size*0.42,"rgba(23,54,93,.80)",2);
+      lockupLight(ctx,W-x,sh+(H-sh)/2,s*0.95);
+      if(n) txt(ctx,n,x,sh+(H-sh)/2+10*s,34*s,WHITE,"700",0);
+      return;
+    }
+
+    // ── tonalités photo : present / badge / logo
+    if(tone==="logo") split=H*0.46;
     photoBand(ctx,W,split,s);
     ctx.fillStyle=SAND; ctx.fillRect(0,split,W,H-split);
 
-    var x=Math.round(Math.max(14,58*s*1.3));
-    var small=(f.k==="sky"||f.k==="mpu");
-    var hasTag=(tag.value||"").trim()!=="";
-    var fit=fitLines(ctx,b.t,W-2*x,(small?34:56)*s,"700");
-    var ty=split-(small?16*s:(hasTag?108*s:60*s))-(fit.lines.length-1)*fit.size*1.08;
-    if(!small){
-      txt(ctx,b.line.toUpperCase(),x,ty-fit.size*0.95,15*s,"rgba(255,255,255,.88)","700",5*s);
+    var fit=fitLines(ctx,b.t,W-2*x-(tone==="badge"?60*s:0),(small?34:56)*s,"700",2);
+    var ty=split-(small?16*s:(hasTag&&tone!=="logo"?108*s:60*s))-(fit.lines.length-1)*fit.size*1.08;
+
+    if(tone==="logo" && !small){
+      // la mention passe en marine sur le sable, la carte blanche prend la vedette
+      var ly=split+ (H-split)*0.22;
+      txt(ctx,b.line.toUpperCase(),x,ly-fit.size*0.95,15*s,"rgba(23,54,93,.60)","700",5*s);
+      for(var i3=0;i3<fit.lines.length;i3++)
+        txt(ctx,fit.lines[i3],x,ly+i3*fit.size*1.08,fit.size,NAVY,"700",0);
+      if(hasTag) tagline(ctx,x,ly+fit.lines.length*fit.size*1.08+6*s,W*0.52,fit.size*0.40,"rgba(23,54,93,.78)",2);
+      var cw=Math.min(W*0.34,360*s), ch=Math.min((H-split)*0.46,200*s);
+      card(ctx,W-x-cw,split+(H-split)*0.30,cw,ch,s*1.2);
+      lockup(ctx,W-x,H-(H-split)*0.14,s*0.85);
+      return;
     }
-    for(var i=0;i<fit.lines.length;i++)
-      txt(ctx,fit.lines[i],x,ty+i*fit.size*1.08,fit.size,WHITE,"700",0);
-    var afterY=ty+(fit.lines.length-1)*fit.size*1.08;
-    if(!small && hasTag)
-      tagline(ctx,x,afterY+fit.size*0.78,W-2*x-(f.k==="story"?0:40*s),fit.size*0.40,"rgba(255,255,255,.90)",2);
+
+    if(tone==="badge" && !small){
+      // la mention dans une pastille sable, comme un badge d'orateur
+      var bw=0;
+      for(var i4=0;i4<fit.lines.length;i4++) bw=Math.max(bw,wTxt(ctx,fit.lines[i4],fit.size,"700",0));
+      var bh=fit.lines.length*fit.size*1.12+34*s, bx=x, by=ty-fit.size*0.92-17*s;
+      ctx.save(); ctx.fillStyle=SAND; roundRect(ctx,bx,by,bw+56*s,bh,bh*0.5); ctx.fill(); ctx.restore();
+      for(var i5=0;i5<fit.lines.length;i5++)
+        txt(ctx,fit.lines[i5],bx+28*s,by+22*s+i5*fit.size*1.12,fit.size,NAVY,"700",0);
+      txt(ctx,b.line.toUpperCase(),x,by-22*s,15*s,"rgba(255,255,255,.88)","700",5*s);
+      if(hasTag) tagline(ctx,x,by+bh+28*s,W-2*x-40*s,fit.size*0.40,"rgba(255,255,255,.92)",2);
+    } else {
+      if(!small) txt(ctx,b.line.toUpperCase(),x,ty-fit.size*0.95,15*s,"rgba(255,255,255,.88)","700",5*s);
+      for(var i6=0;i6<fit.lines.length;i6++)
+        txt(ctx,fit.lines[i6],x,ty+i6*fit.size*1.08,fit.size,WHITE,"700",0);
+      var afterY=ty+(fit.lines.length-1)*fit.size*1.08;
+      if(!small && hasTag)
+        tagline(ctx,x,afterY+fit.size*0.78,W-2*x-(f.k==="story"?0:40*s),fit.size*0.40,"rgba(255,255,255,.90)",2);
+    }
 
     var bandH=H-split, cy=split+bandH/2;
     if(small){ lockupSmall(ctx,W/2,cy,s,W-2*x); return; }
@@ -392,7 +466,6 @@
     lockup(ctx,rx,cy,s);
     var cardX=used+(used>x?26*s:0), avail=(rx-lockW-36*s)-cardX;
     var cardH=Math.min(bandH*0.62,104*s);
-    var n=(nom.value||"").trim(), ro=(role.value||"").trim();
     var need=Math.max(wTxt(ctx,n,ro?26*s:28*s,"700",0), ro?wTxt(ctx,ro,18*s,"400",0):0)+62*s;
     var cardW=state.logo?Math.min(avail,220*s):Math.min(avail,Math.max(need,200*s));
     if(avail>150*s && (n||state.logo)) card(ctx,cardX,cy-cardH/2,cardW,cardH,s);
@@ -568,6 +641,26 @@
       txt(ctx,DATEL+"  ·  DOUALA",x,ty+th+P.date*u*0.5,P.date*u,"rgba(255,255,255,.88)","700",1.2*u);
     }
     txt(ctx,FACTS,W-P.pad*u,H-P.pad*u*0.55,P.facts*u,"rgba(255,255,255,.82)","700",1*u,"right");
+  }
+
+  // bloc marque sur fond sombre : cadre blanc, avion marine
+  function markLight(c,cx,cy,sz){
+    sz=Math.round(sz);
+    var r=Math.round(sz*0.17);
+    c.save();
+    roundRect(c,cx-sz/2,cy-sz/2,sz,sz,r);
+    c.fillStyle=WHITE; c.fill();
+    c.restore();
+    plane(c,cx,cy,sz*0.30,0,NAVY);
+  }
+  function lockupLight(c,rx,cy,s){
+    var ws=wTxt(c,"AÉRO CAMEROUN",34*s,"700",1.5*s);
+    markLight(c,rx-ws-36*s,cy+6*s,52*s);
+    txt(c,"AÉRO CAMEROUN",rx,cy-6*s,34*s,WHITE,"700",1.5*s,"right");
+    txt(c,"2027",rx,cy+34*s,34*s,SAND,"700",2*s,"right");
+    c.save(); c.strokeStyle="rgba(255,255,255,.45)"; c.lineWidth=1.6*s;
+    c.beginPath(); c.moveTo(rx-ws,cy+48*s); c.lineTo(rx,cy+48*s); c.stroke(); c.restore();
+    txt(c,"Samedi 9 janvier 2027   ·   Douala",rx,cy+76*s,18*s,"rgba(255,255,255,.88)","400",0,"right");
   }
 
   // bloc marque centré, pour les petits formats et la colonne sable
