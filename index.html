@@ -379,12 +379,12 @@
       var fo=fitLines(ctx,b.t,W-2*x,66*s,"700",2);
       var oy=H*0.40;
       for(var i0=0;i0<fo.lines.length;i0++)
-        txt(ctx,fo.lines[i0],W/2,oy+i0*fo.size*1.1,fo.size,SAND,"700",0,"ma");
+        txtC(ctx,fo.lines[i0],W/2,oy+i0*fo.size*1.1,fo.size,SAND,"700",0);
       if(hasTag){
-        var ftg=fitLines(ctx,(tag.value||"").trim(),W*0.74,26*s,"400",3);
-        var tyg=oy+fo.lines.length*fo.size*1.1+16*s;
+        var ftg=fitLines(ctx,(tag.value||"").trim(),W*0.66,26*s,"400",3);
+        var tyg=oy+fo.lines.length*fo.size*1.1+20*s;
         for(var i1=0;i1<ftg.lines.length;i1++)
-          txt(ctx,ftg.lines[i1],W/2,tyg+i1*ftg.size*1.3,ftg.size,"rgba(255,255,255,.80)","400",0,"ma");
+          txtC(ctx,ftg.lines[i1],W/2,tyg+i1*ftg.size*1.3,ftg.size,"rgba(255,255,255,.80)","400",0);
       }
       ctx.fillStyle=SAND; ctx.fillRect(0,H-H*0.17,W,H*0.17);
       var cyn=H-H*0.085;
