@@ -99,18 +99,36 @@
   .contact h4{color:#fff}
   .contact a.mail{color:var(--sand);font:700 22px/1.3 Arial,sans-serif;word-break:break-all}
   section{scroll-margin-top:60px}
+  body.en .fr{display:none!important} body:not(.en) .en{display:none!important}
+  nav.top a.lang{border:1px solid #4A6288;border-radius:999px;padding:7px 11px;margin:6px 0 6px 8px}
+  .count{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .count div{background:rgba(255,255,255,.08);border:1px solid rgba(216,200,168,.35);border-radius:12px;padding:10px 14px;min-width:74px;text-align:center}
+  .count b{display:block;font:700 26px/1 Arial,sans-serif;color:var(--sand)}
+  .count span{font:700 10px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C5D2E6}
+  .film{background:var(--ink);border-radius:16px;overflow:hidden;max-width:960px}
+  .film video{display:block;width:100%;height:auto;background:#0E2340}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+  summary{cursor:pointer;font:700 16px/1.4 Arial,sans-serif;padding:15px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:#9A8757;font-size:20px}
+  details[open] summary:after{content:"–"}
+  details p{margin:0 0 16px;color:#3C4458;max-width:75ch}
+  .soon{background:#fff;border:1px dashed #C9B47A;border-radius:14px;padding:26px;text-align:center}
+  .soon p{max-width:60ch;margin:0 auto 16px;color:#3C4458}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap">
+<nav class="top fr"><div class="wrap">
   <a href="#programme">Programme</a>
   <a href="#reseau">Réseauter</a>
   <a href="#exposer">Exposer et soutenir</a>
   <a href="#kit">Kit média</a>
   <a href="#contact">Contact</a>
+  <a href="#faq">Questions</a>
   <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfA3RDxvp9qwGPHHEh2BRxfMDL9to7myYnHsNps3ZDGM7ttDw/viewform" target="_blank" rel="noopener">Réserver ma place</a>
+  <a class="lang" href="#" data-lang="en">EN</a>
 </div></nav>
-<header>
+<header class="fr">
   <div class="wrap">
     <h1>CONFÉRENCE · DOUALA · SAMEDI 9 JANVIER 2027</h1>
     <h2>Aéro Cameroun 2027</h2>
@@ -120,11 +138,36 @@
       <a class="btn line" href="#exposer">Exposer ou soutenir</a>
       <a class="btn line" href="#kit">Créer ma bannière</a>
     </div>
+    <div class="count" data-count="fr"></div>
+  </div>
+</header>
+
+<nav class="top en"><div class="wrap">
+  <a href="#programme-en">Agenda</a>
+  <a href="#reseau-en">Networking</a>
+  <a href="#exposer-en">Exhibit &amp; sponsor</a>
+  <a href="#kit">Media kit</a>
+  <a href="#faq-en">FAQ</a>
+  <a href="#contact-en">Contact</a>
+  <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfA3RDxvp9qwGPHHEh2BRxfMDL9to7myYnHsNps3ZDGM7ttDw/viewform" target="_blank" rel="noopener">Book my seat</a>
+  <a class="lang" href="#" data-lang="fr">FR</a>
+</div></nav>
+<header class="en">
+  <div class="wrap">
+    <h1>CONFERENCE · DOUALA · SATURDAY, JANUARY 9, 2027</h1>
+    <h2>Aéro Cameroun 2027</h2>
+    <p>Strategic challenges and growth opportunities to make Cameroon a major aerospace player in Africa. One morning to hear from the people who shape the sector, and to meet them.</p>
+    <div class="acts">
+      <a class="btn sand" href="https://docs.google.com/forms/d/e/1FAIpQLSfA3RDxvp9qwGPHHEh2BRxfMDL9to7myYnHsNps3ZDGM7ttDw/viewform" target="_blank" rel="noopener">Book my seat</a>
+      <a class="btn line" href="#exposer-en">Exhibit or sponsor</a>
+      <a class="btn line" href="#kit">Create my banner</a>
+    </div>
+    <div class="count" data-count="en"></div>
   </div>
 </header>
 
 <main>
-  <section>
+  <section class="fr">
     <div class="kpis">
       <div class="kpi"><b>9 janv. 2027</b><span>Samedi, de 11 h à 13 h 30. Accueil dès 10 h 30.</span></div>
       <div class="kpi"><b>Douala</b><span>La salle est communiquée aux inscrits.</span></div>
@@ -133,7 +176,13 @@
     </div>
   </section>
 
-  <section id="programme">
+  <section>
+    <h3><span class="fr">BANDE-ANNONCE</span><span class="en">TRAILER</span></h3>
+    <h4><span class="fr">40 secondes pour comprendre</span><span class="en">40 seconds to get the picture</span></h4>
+    <div class="film"><video controls preload="none" poster="bande-annonce.jpg" playsinline><source src="bande-annonce.mp4" type="video/mp4"></video></div>
+  </section>
+
+  <section id="programme" class="fr">
     <h3>PROGRAMME</h3>
     <h4>La matinée, heure par heure</h4>
     <p class="lead">2 h 30 pour répondre à une question : que faut-il pour que le Cameroun devienne un acteur majeur de l'aéronautique en Afrique ? Les noms des intervenants seront annoncés dans les prochaines semaines.</p>
@@ -150,7 +199,7 @@
     </div>
   </section>
 
-  <section id="reseau">
+  <section id="reseau" class="fr">
     <h3>RÉSEAUTER</h3>
     <h4>On vient aussi pour les rencontres</h4>
     <p class="lead">Les métiers de l'aéronautique camerounaise se croisent rarement dans une même salle. Le 9 janvier, ils y seront.</p>
@@ -162,7 +211,7 @@
     </div>
   </section>
 
-  <section id="exposer">
+  <section id="exposer" class="fr">
     <h3>EXPOSER ET SOUTENIR</h3>
     <h4>Présentez votre entreprise à ceux qui feront le secteur</h4>
     <p class="lead">Écoles, compagnies, ateliers, banques, assureurs, opérateurs télécoms, jeunes entreprises : un stand ou un partenariat vous met face aux professionnels, aux diplômés et aux investisseurs réunis ce jour-là. Le nombre de stands est limité ; ils sont attribués dans l'ordre des demandes.</p>
@@ -233,6 +282,121 @@
       <div class="fact"><b>Soutenir en nature</b>La connexion internet de la salle, l'eau et les boissons, la restauration, les impressions, la photo et la vidéo, le transport d'un intervenant : chaque poste pris en charge vaut partenariat, avec les mêmes contreparties.</div>
       <div class="fact"><b>Comment ça se passe</b>Vous nous écrivez, nous vous répondons sous 48 heures avec le dossier de partenariat et les modalités. Une convention courte précise ce que chacun apporte et reçoit.</div>
     </div>
+  </section>
+
+  <section id="presents" class="fr">
+    <h3>ILS SERONT LÀ</h3>
+    <h4>Intervenants, exposants et partenaires</h4>
+    <div class="soon">
+      <p>Les premiers noms seront annoncés ici dans les prochains jours, au fur et à mesure des confirmations. Votre entreprise peut être la première de la liste.</p>
+      <a class="btn" href="#exposer">Exposer ou soutenir</a>
+    </div>
+  </section>
+
+  <section id="faq" class="fr">
+    <h3>QUESTIONS FRÉQUENTES</h3>
+    <h4>Ce qu'on nous demande le plus</h4>
+    <details><summary>L'entrée est-elle payante ?</summary><p>Non. La conférence est gratuite pour les participants, mais l'entrée se fait sur réservation : sans réservation, nous ne pouvons pas garantir votre place.</p></details>
+    <details><summary>Comment réserver ?</summary><p>Par le formulaire en ligne, en 1 minute : <a href="https://docs.google.com/forms/d/e/1FAIpQLSfA3RDxvp9qwGPHHEh2BRxfMDL9to7myYnHsNps3ZDGM7ttDw/viewform" target="_blank" rel="noopener">réserver ma place</a>. Vous recevrez les informations pratiques par e-mail.</p></details>
+    <details><summary>Où a lieu la conférence ?</summary><p>À Douala. Le nom et l'adresse de la salle sont envoyés aux personnes inscrites.</p></details>
+    <details><summary>À qui s'adresse-t-elle ?</summary><p>Aux professionnels du secteur, aux jeunes diplômés et aux étudiants. Les investisseurs et les entrepreneurs sont les bienvenus. Il n'est pas nécessaire de travailler déjà dans l'aéronautique.</p></details>
+    <details><summary>Dans quelle langue ?</summary><p>La conférence se tient en français.</p></details>
+    <details><summary>Je ne suis pas à Douala. Puis-je suivre la conférence ?</summary><p>La conférence a lieu en salle. Les temps forts seront publiés après le 9 janvier, sur LinkedIn, avec le mot-clé #AéroCameroun2027.</p></details>
+    <details><summary>Mon entreprise veut un stand ou veut soutenir l'événement. Comment faire ?</summary><p>Les offres sont décrites dans la rubrique <a href="#exposer">Exposer et soutenir</a>. Écrivez-nous à <a href="mailto:nnavelyse@gmail.com">nnavelyse@gmail.com</a>, nous répondons sous 48 heures.</p></details>
+    <details><summary>Comment annoncer ma venue ?</summary><p>Avec le <a href="#kit">générateur de bannières</a> : votre nom, votre photo si vous voulez, et le format de votre réseau. Publiez avec #AéroCameroun2027.</p></details>
+  </section>
+
+  <section class="en">
+    <div class="kpis">
+      <div class="kpi"><b>Jan. 9, 2027</b><span>Saturday, 11:00 am to 1:30 pm. Doors open at 10:30 am.</span></div>
+      <div class="kpi"><b>Douala</b><span>The venue is sent to registered attendees.</span></div>
+      <div class="kpi"><b>4 highlights</b><span>Challenges, investment, careers, panel discussion.</span></div>
+      <div class="kpi"><b>By reservation</b><span>Professionals, young graduates, students, investors.</span></div>
+    </div>
+  </section>
+
+  <section id="programme-en" class="en">
+    <h3>AGENDA</h3>
+    <h4>The morning, hour by hour</h4>
+    <p class="lead">Two and a half hours to answer one question: what will it take for Cameroon to become a major aerospace player in Africa? Speakers will be announced in the coming weeks. The conference is held in French.</p>
+    <div class="agenda">
+      <div class="slot"><time>10:30</time><div><strong>Welcome</strong><em>Check-in, exhibition stands, first conversations.</em></div><span class="tag net">Networking</span></div>
+      <div class="slot"><time>11:00</time><div><strong>Opening</strong><em>Welcome address.</em></div><span class="tag">Plenary</span></div>
+      <div class="slot"><time>11:10</time><div><strong>The sector's strategic challenges</strong><em>Where aerospace stands in Cameroon and Central Africa, and where to start.</em></div><span class="tag">Keynote</span></div>
+      <div class="slot"><time>11:30</time><div><strong>Investing in Cameroon</strong><em>The opportunities, and where to begin.</em></div><span class="tag">Keynote</span></div>
+      <div class="slot"><time>11:40</time><div><strong>Careers and training paths</strong><em>Professionals share their experience, live from abroad and on video.</em></div><span class="tag">Testimonies</span></div>
+      <div class="slot"><time>12:10</time><div><strong>Panel discussion</strong><em>Industry players around the same table.</em></div><span class="tag">Panel</span></div>
+      <div class="slot"><time>12:55</time><div><strong>Your questions</strong><em>The floor is yours.</em></div><span class="tag">Q&amp;A</span></div>
+      <div class="slot"><time>1:15</time><div><strong>Closing</strong><em>Key takeaways, and what comes next.</em></div><span class="tag">Plenary</span></div>
+      <div class="slot"><time>1:30</time><div><strong>Meetings and exhibition stands</strong><em>Open conversations with speakers, exhibitors and fellow attendees.</em></div><span class="tag net">Networking</span></div>
+    </div>
+  </section>
+
+  <section id="reseau-en" class="en">
+    <h3>NETWORKING</h3>
+    <h4>People also come for the people</h4>
+    <p class="lead">Cameroon's aviation professions rarely meet in one room. On January 9, they will.</p>
+    <div class="two">
+      <div class="fact"><b>Who you will meet</b>Air traffic controllers, maintenance engineers and technicians, cabin and flight crew, company managers, investors, young graduates and students.</div>
+      <div class="fact"><b>Two moments to connect</b>At the welcome, from 10:30 am, then after the closing, from 1:30 pm, around the stands.</div>
+      <div class="fact"><b>Come prepared</b>Business cards, an up-to-date LinkedIn profile, and one clear sentence about what you are looking for: a job, an internship, a partner, a supplier.</div>
+      <div class="fact"><b>Say you are coming</b>Create your banner with the <a href="#kit">generator</a> and post it with #AéroCameroun2027: that is how attendees spot each other before the day.</div>
+    </div>
+  </section>
+
+  <section id="exposer-en" class="en">
+    <h3>EXHIBIT &amp; SPONSOR</h3>
+    <h4>Put your company in front of the people who will shape the sector</h4>
+    <p class="lead">Schools, airlines, workshops, banks, insurers, telecom operators, start-ups: a stand or a partnership puts you in front of the professionals, graduates and investors gathered that day. Stands are limited and allocated in order of request.</p>
+    <div class="kpis" style="margin-bottom:18px">
+      <div class="kpi"><b>100</b><span>attendees expected in the room, by reservation.</span></div>
+      <div class="kpi"><b>26,000</b><span>LinkedIn followers of the organiser, Bertine Kouekam: every partner is featured there.</span></div>
+      <div class="kpi"><b>3 audiences</b><span>Working professionals, trained young graduates, students.</span></div>
+      <div class="kpi"><b>1 morning</b><span>to recruit, gain visibility and meet the sector's decision-makers.</span></div>
+    </div>
+    <div class="offers">
+      <div class="offer"><h5>Exhibitor</h5><div class="price">20,000 FCFA</div><div class="unit">per stand</div>
+        <ul><li>A space in the welcome area, with table and chairs</li><li>2 reserved seats in the room</li><li>Your logo on this page and on screen</li><li>Your ready-to-post "We are exhibiting" visual</li></ul>
+        <a class="btn" href="mailto:nnavelyse@gmail.com?subject=A%C3%A9ro%20Cameroun%202027%20%E2%80%93%20stand%20request">Request a stand</a></div>
+      <div class="offer"><h5>Supporter</h5><div class="price">200,000 FCFA</div><div class="unit">or in-kind support</div>
+        <ul><li>A stand</li><li>Your logo on the conference materials</li><li>A mention from the stage</li><li>2 reserved seats</li><li>A thank-you in the published report</li></ul>
+        <a class="btn" href="mailto:nnavelyse@gmail.com?subject=A%C3%A9ro%20Cameroun%202027%20%E2%80%93%20supporter">Become a supporter</a></div>
+      <div class="offer"><h5>Partner</h5><div class="price">500,000 FCFA</div><div class="unit">3 partners at most</div>
+        <ul><li>A stand in a prime location</li><li>Your logo on the materials and on screen</li><li>A mention from the stage</li><li>5 reserved seats</li><li>One dedicated LinkedIn post, to 26,000 followers</li></ul>
+        <a class="btn" href="mailto:nnavelyse@gmail.com?subject=A%C3%A9ro%20Cameroun%202027%20%E2%80%93%20partner">Become a partner</a></div>
+      <div class="offer star"><h5>Main partner</h5><div class="price">1,000,000 FCFA</div><div class="unit">1 main partner only</div>
+        <ul><li>The first stand, at the entrance</li><li>Your logo first on all materials and on screen</li><li>A mention from the stage at the opening and the closing</li><li>10 reserved seats</li><li>2 dedicated LinkedIn posts, to 26,000 followers</li></ul>
+        <a class="btn" href="mailto:nnavelyse@gmail.com?subject=A%C3%A9ro%20Cameroun%202027%20%E2%80%93%20main%20partner">Write to us</a></div>
+    </div>
+    <div class="offer" style="margin-top:16px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px;background:#EEE7D6;border-color:#D8C8A8">
+      <div style="flex:1;min-width:260px"><h5>Free contribution</h5><div class="price" style="margin:8px 0 6px">The amount of your choice</div>
+        <div style="font-size:14.5px">Individuals, alumni, diaspora, companies: support the event at the level you choose. Your name appears in the acknowledgements if you wish, and a seat is reserved for you.</div></div>
+      <a class="btn" href="mailto:nnavelyse@gmail.com?subject=A%C3%A9ro%20Cameroun%202027%20%E2%80%93%20free%20contribution">Contribute</a>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="fact"><b>In-kind support</b>The room's internet connection, water and drinks, catering, printing, photo and video, a speaker's travel: each item you cover counts as a partnership, with the same benefits.</div>
+      <div class="fact"><b>How it works</b>You write to us, we reply within 48 hours with the partnership brochure and the terms. A short agreement sets out what each side brings and receives.</div>
+    </div>
+  </section>
+
+  <section id="presents-en" class="en">
+    <h3>THEY WILL BE THERE</h3>
+    <h4>Speakers, exhibitors and partners</h4>
+    <div class="soon"><p>The first names will be announced here in the coming days, as confirmations arrive. Your company can be the first on the list.</p>
+      <a class="btn" href="#exposer-en">Exhibit or sponsor</a></div>
+  </section>
+
+  <section id="faq-en" class="en">
+    <h3>FAQ</h3>
+    <h4>What people ask us most</h4>
+    <details><summary>Is there an entrance fee?</summary><p>No. The conference is free for attendees, but entry is by reservation: without one, we cannot guarantee your seat.</p></details>
+    <details><summary>How do I book?</summary><p>Through the online form, in one minute: <a href="https://docs.google.com/forms/d/e/1FAIpQLSfA3RDxvp9qwGPHHEh2BRxfMDL9to7myYnHsNps3ZDGM7ttDw/viewform" target="_blank" rel="noopener">book my seat</a> (the form is in French). You will receive the practical details by e-mail.</p></details>
+    <details><summary>Where does it take place?</summary><p>In Douala. The venue name and address are sent to registered attendees.</p></details>
+    <details><summary>Who is it for?</summary><p>Aviation professionals, young graduates and students. Investors and entrepreneurs are welcome. You do not need to work in aerospace already.</p></details>
+    <details><summary>In which language?</summary><p>The conference is held in French.</p></details>
+    <details><summary>I am not in Douala. Can I follow the conference?</summary><p>The conference is an in-person event. Highlights will be published after January 9 on LinkedIn, under #AéroCameroun2027.</p></details>
+    <details><summary>My company wants a stand or wants to support the event. What should we do?</summary><p>The packages are described under <a href="#exposer-en">Exhibit &amp; sponsor</a>. Write to <a href="mailto:nnavelyse@gmail.com">nnavelyse@gmail.com</a>; we reply within 48 hours.</p></details>
+    <details><summary>How do I announce that I am coming?</summary><p>With the <a href="#kit">banner generator</a> (in French): your name, your photo if you wish, and your network's format. Post with #AéroCameroun2027.</p></details>
   </section>
 
   <section id="kit">
@@ -306,7 +470,7 @@
       <div class="fact"><b>Photo</b>Piste au crépuscule, Niklas Jonasson, Unsplash — libre d'utilisation.</div>
     </div>
   </section>
-  <section id="contact">
+  <section id="contact" class="fr">
     <div class="contact">
       <h3 style="color:#D8C8A8">CONTACT</h3>
       <h4>Une question, un stand, un partenariat ?</h4>
@@ -314,10 +478,34 @@
       <a class="mail" href="mailto:nnavelyse@gmail.com">nnavelyse@gmail.com</a>
     </div>
   </section>
+  <section id="contact-en" class="en">
+    <div class="contact">
+      <h3 style="color:#D8C8A8">CONTACT</h3>
+      <h4>A question, a stand, a partnership?</h4>
+      <p style="max-width:60ch;color:#DCE5F2">Write to us, we reply within 48 hours.</p>
+      <a class="mail" href="mailto:nnavelyse@gmail.com">nnavelyse@gmail.com</a>
+    </div>
+  </section>
 </main>
 
 <footer>Aéro Cameroun 2027 — Douala, samedi 9 janvier 2027 · Entrée sur réservation · #AéroCameroun2027</footer>
 
+<script>
+(function(){
+  function setLang(l){document.body.classList.toggle("en",l==="en");document.documentElement.lang=l;
+    try{localStorage.setItem("ac27lang",l)}catch(e){}}
+  var l="fr";try{l=localStorage.getItem("ac27lang")||"fr"}catch(e){}
+  if(/[?&]lang=en/.test(location.search))l="en"; if(/[?&]lang=fr/.test(location.search))l="fr";
+  setLang(l);
+  document.querySelectorAll("a.lang").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();setLang(a.getAttribute("data-lang"));window.scrollTo(0,0)})});
+  var T=new Date("2027-01-09T11:00:00+01:00").getTime();
+  var W={fr:["jours","heures","minutes","secondes"],en:["days","hours","minutes","seconds"]};
+  function tick(){var d=Math.max(0,T-Date.now()),v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+    document.querySelectorAll("[data-count]").forEach(function(el){var w=W[el.getAttribute("data-count")];
+      el.innerHTML=v.map(function(x,i){return "<div><b>"+x+"</b><span>"+w[i]+"</span></div>"}).join("")})}
+  tick();setInterval(tick,1000);
+})();
+</script>
 <script>
 (function(){
   "use strict";
