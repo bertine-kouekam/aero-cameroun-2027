@@ -83,6 +83,11 @@
   .tag.net{background:var(--navy);color:#fff}
   @media(max-width:640px){.slot{grid-template-columns:70px 1fr}.slot .tag{grid-column:2;justify-self:start}}
   .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px;align-items:stretch}
+  .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+  .who .w{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .who .w small{font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A8757}
+  .who .w b{display:block;font:700 22px/1.2 Arial,sans-serif;color:var(--navy);margin:10px 0 6px}
+  .who .w p{margin:0;font-size:14px}
   .offer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
   .offer.star{background:var(--navy);color:#fff;border-color:var(--navy)}
   .offer h5{margin:0;font:700 12px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A8757}
@@ -287,8 +292,11 @@
   <section id="presents" class="fr">
     <h3>ILS SERONT LÀ</h3>
     <h4>Intervenants, exposants et partenaires</h4>
+    <div class="who">
+      <div class="w"><small>Presse</small><b>EcoMatin</b><p>Le quotidien économique couvrira la conférence.</p></div>
+    </div>
     <div class="soon">
-      <p>Les premiers noms seront annoncés ici dans les prochains jours, au fur et à mesure des confirmations. Votre entreprise peut être la première de la liste.</p>
+      <p>Les autres noms seront annoncés ici au fur et à mesure des confirmations. Votre entreprise peut être la prochaine de la liste.</p>
       <a class="btn" href="#exposer">Exposer ou soutenir</a>
     </div>
   </section>
@@ -382,7 +390,10 @@
   <section id="presents-en" class="en">
     <h3>THEY WILL BE THERE</h3>
     <h4>Speakers, exhibitors and partners</h4>
-    <div class="soon"><p>The first names will be announced here in the coming days, as confirmations arrive. Your company can be the first on the list.</p>
+    <div class="who">
+      <div class="w"><small>Press</small><b>EcoMatin</b><p>The business daily will cover the conference.</p></div>
+    </div>
+    <div class="soon"><p>More names will be announced here as confirmations arrive. Your company can be next on the list.</p>
       <a class="btn" href="#exposer-en">Exhibit or sponsor</a></div>
   </section>
 
