@@ -23,7 +23,9 @@
   h4{font:700 26px/1.2 Arial,sans-serif;margin:0 0 10px}
   .lead{color:#3C4458;max-width:72ch;margin:0 0 22px}
   .studio{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}
-  @media(max-width:860px){.studio{grid-template-columns:1fr}}
+  @media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+  .studio>*{min-width:0}
+  html,body{overflow-x:clip}
   .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
   label{display:block;font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;
         color:var(--grey);margin:16px 0 7px;text-transform:uppercase}
@@ -64,6 +66,7 @@
   nav.top a{color:#DCE5F2;text-decoration:none;font:700 12px/1 Arial,sans-serif;letter-spacing:.1em;
             text-transform:uppercase;padding:14px 10px}
   nav.top a:hover{color:#fff}
+  @media(max-width:700px){nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 10px}nav.top .wrap::-webkit-scrollbar{display:none}nav.top a{flex:0 0 auto;padding:13px 8px;font-size:11px}nav.top a.cta{order:-2;margin-left:0;margin-right:4px}nav.top a.lang{order:-1;margin-right:6px}}
   nav.top a.cta{margin-left:auto;background:var(--sand);color:var(--ink);border-radius:999px;padding:9px 16px;margin-top:6px;margin-bottom:6px}
   header .acts{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
   header .btn.sand{background:var(--sand);color:var(--ink)}
@@ -88,6 +91,8 @@
   .who .w small{font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A8757}
   .who .w b{display:block;font:700 22px/1.2 Arial,sans-serif;color:var(--navy);margin:10px 0 6px}
   .who .w p{margin:0;font-size:14px}
+  .who .w img{display:block;height:46px;max-width:100%;object-fit:contain;object-position:left center;margin:14px 0 10px}
+  .who .w .nm{display:flex;align-items:center;height:46px;margin:14px 0 10px;font:700 26px/1 Arial,sans-serif;letter-spacing:.04em;color:var(--navy)}
   .offer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
   .offer.star{background:var(--navy);color:#fff;border-color:var(--navy)}
   .offer h5{margin:0;font:700 12px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A8757}
@@ -110,6 +115,7 @@
   .count div{background:rgba(255,255,255,.08);border:1px solid rgba(216,200,168,.35);border-radius:12px;padding:10px 14px;min-width:74px;text-align:center}
   .count b{display:block;font:700 26px/1 Arial,sans-serif;color:var(--sand)}
   .count span{font:700 10px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C5D2E6}
+  @media(max-width:520px){.count{flex-wrap:nowrap;gap:6px}.count div{min-width:0;flex:1;padding:10px 4px}.count span{font-size:8px;letter-spacing:.08em}}
   .film{background:var(--ink);border-radius:16px;overflow:hidden;max-width:960px}
   .film video{display:block;width:100%;height:auto;background:#0E2340}
   details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
@@ -293,7 +299,8 @@
     <h3>ILS SERONT LÀ</h3>
     <h4>Intervenants, exposants et partenaires</h4>
     <div class="who">
-      <div class="w"><small>Presse</small><b>EcoMatin</b><p>Le journal économique couvrira la conférence.</p></div>
+      <div class="w"><small>Presse</small><img src="logo-ecomatin.png" alt="EcoMatin"><p>Le journal économique couvrira la conférence.</p></div>
+      <div class="w"><small>Exposant</small><div class="nm">SKYPULSE</div><p>Des drones conçus et fabriqués au Cameroun. Un drone sera exposé à l'entrée de la salle.</p></div>
     </div>
     <div class="soon">
       <p>Les autres noms seront annoncés ici au fur et à mesure des confirmations. Votre entreprise peut être la prochaine de la liste.</p>
@@ -391,7 +398,8 @@
     <h3>THEY WILL BE THERE</h3>
     <h4>Speakers, exhibitors and partners</h4>
     <div class="who">
-      <div class="w"><small>Press</small><b>EcoMatin</b><p>The business newspaper will cover the conference.</p></div>
+      <div class="w"><small>Press</small><img src="logo-ecomatin.png" alt="EcoMatin"><p>The business newspaper will cover the conference.</p></div>
+      <div class="w"><small>Exhibitor</small><div class="nm">SKYPULSE</div><p>Drones designed and built in Cameroon. A drone will be on display at the entrance.</p></div>
     </div>
     <div class="soon"><p>More names will be announced here as confirmations arrive. Your company can be next on the list.</p>
       <a class="btn" href="#exposer-en">Exhibit or sponsor</a></div>
@@ -721,7 +729,7 @@
     var R=Math.max(1,Math.min(4,Math.floor(2600/W)));
     while(R>1 && W*R*H*R>9000000) R--;
     cv.width=W*R; cv.height=H*R;
-    cv.style.maxWidth=Math.min(560,W*2)+"px";
+    cv.style.maxWidth="min(100%,"+Math.min(560,W*2)+"px)";
     ctx.setTransform(R,0,0,R,0,0);
     document.getElementById("dim").textContent=f.t+" — "+W+" × "+H+" px. "+f.note+".";
     ctx.clearRect(0,0,W,H);
@@ -731,183 +739,189 @@
     else drawStack(f,W,H);
   }
 
-  function drawStack(f,W,H){
-    var b=badge(), tone=b.tone||"photo";
-    var SP={post:0.68, li:0.62, fb:0.62, yt:0.64, story:0.70, sky:0.80, mpu:0.62};
-    var SC={post:1, li:0.88, fb:0.88, yt:0.92, story:1.10, sky:0.30, mpu:0.33};
-    var split=H*(SP[f.k]||0.65), s=(W/1200)*(SC[f.k]||1);
-    if(f.k==="story") s=W/1080*1.12;
-    if(f.k==="sky") s=0.30; if(f.k==="mpu") s=0.34;
-    var small=(f.k==="sky"||f.k==="mpu");
-    var x=Math.round(Math.max(14,58*s*1.3));
-    var hasTag=(tag.value||"").trim()!=="";
-    var n=(nom.value||"").trim(), ro=(role.value||"").trim();
-
-    // ── J'organise : bloc marine, sans photo
-    if(tone==="navy" && !small){
-      ctx.fillStyle="#0E2340"; ctx.fillRect(0,0,W,H);
-      var gg=ctx.createLinearGradient(0,0,W,H);
-      gg.addColorStop(0,"rgba(23,54,93,.85)"); gg.addColorStop(1,"rgba(8,18,38,.95)");
-      ctx.fillStyle=gg; ctx.fillRect(0,0,W,H);
-      markLight(ctx,W/2,H*0.26,170*s);
-      var fo=fitLines(ctx,b.t,W-2*x,66*s,"700",2);
-      var oy=H*0.40;
-      for(var i0=0;i0<fo.lines.length;i0++)
-        txtC(ctx,fo.lines[i0],W/2,oy+i0*fo.size*1.1,fo.size,SAND,"700",0);
-      if(hasTag){
-        var ftg=fitLines(ctx,(tag.value||"").trim(),W*0.66,26*s,"400",3);
-        var tyg=oy+fo.lines.length*fo.size*1.1+20*s;
-        for(var i1=0;i1<ftg.lines.length;i1++)
-          txtC(ctx,ftg.lines[i1],W/2,tyg+i1*ftg.size*1.3,ftg.size,"rgba(255,255,255,.80)","400",0);
+  // ───── moteur de mise en page : chaque bloc de texte est mesuré, ajusté, puis empilé
+  var WHEN="Samedi 9 janvier 2027", HOURS="11 h – 13 h 30", CITY="Douala";
+  function scheme(tone){
+    if(tone==="navy"||tone==="invert") return {bg:NAVY, fg:WHITE, sub:"rgba(255,255,255,.80)", acc:SAND, light:true};
+    return {bg:SAND, fg:NAVY, sub:"rgba(23,54,93,.80)", acc:NAVY, light:false};
+  }
+  function fitOne(c,t,maxw,size,weight,track){
+    var sz=size; while(sz>5 && wTxt(c,t,sz,weight,track?track*sz/size:0)>maxw) sz-=Math.max(0.5,sz*0.04);
+    return sz;
+  }
+  // items : {t,size,weight,color,track,lines,gap,upper}. Renvoie la hauteur ; dessine si dry est faux.
+  function stack(c,items,x,y,maxw,availH,valign,align,dry){
+    var k=1, plan, total, pass=0;
+    do{
+      plan=[]; total=0;
+      for(var i=0;i<items.length;i++){
+        var it=items[i]; if(!it.t) continue;
+        var t=it.upper?it.t.toUpperCase():it.t, size=it.size*k, gap=(it.gap||0)*k, ls;
+        if(it.track){ var sz=fitOne(c,t,maxw,size,it.weight,it.track*k); ls={size:sz,lines:[t],track:it.track*sz/it.size}; }
+        else { var f=fitLines(c,t,maxw,size,it.weight,it.lines||1); ls={size:f.size,lines:f.lines.slice(0,Math.max(it.lines||1,1)),track:0};
+               if(f.lines.length>ls.lines.length){ var s1=fitOne(c,t,maxw,size,it.weight,0); if((it.lines||1)===1) ls={size:s1,lines:[t],track:0}; } }
+        var lh=ls.size*(it.lh||1.16);
+        if(plan.length) total+=gap;
+        plan.push({it:it,ls:ls,lh:lh,gap:plan.length?gap:0});
+        total+=lh*ls.lines.length;
       }
-      ctx.fillStyle=SAND; ctx.fillRect(0,H-H*0.17,W,H*0.17);
-      var cyn=H-H*0.085;
-      if(avatar(ctx,x+H*0.055,cyn,H*0.055)){}
-      lockup(ctx,W-x,cyn,s*0.92);
-      if(n) txt(ctx,n,x+(state.photo?H*0.13:0),cyn+8*s,30*s,NAVY,"700",0);
-      return;
+      if(total<=availH||!availH) break;
+      k*=Math.max(0.6,availH/total*0.98); pass++;
+    } while(pass<8);
+    if(dry) return total;
+    var yy=y; if(valign==="center") yy=y+(availH-total)/2; else if(valign==="bottom") yy=y+availH-total;
+    for(var j=0;j<plan.length;j++){
+      var p=plan[j]; yy+=p.gap;
+      for(var l=0;l<p.ls.lines.length;l++){
+        var line=p.ls.lines[l], w=wTxt(c,line,p.ls.size,p.it.weight,p.ls.track);
+        var xx=x; if(align==="center") xx=x+(maxw-w)/2; else if(align==="right") xx=x+maxw-w;
+        txt(c,line,xx,yy+p.ls.size*0.86+(p.lh-p.ls.size)/2,p.ls.size,p.it.color,p.it.weight,p.ls.track);
+        yy+=p.lh;
+      }
     }
-
-    // ── Vous y êtes invité·e : sable en haut, photo en bas
-    if(tone==="invert" && !small){
-      var sh=H*0.56;
-      ctx.fillStyle=SAND; ctx.fillRect(0,0,W,sh);
-      ctx.save(); ctx.beginPath(); ctx.rect(0,sh,W,H-sh); ctx.clip();
-      if(bgReady) cover(ctx,bg,0,sh,W,H-sh); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,sh,W,H-sh); }
-      var g2=ctx.createLinearGradient(0,sh,W*0.8,sh);
-      g2.addColorStop(0,"rgba(10,22,40,.80)"); g2.addColorStop(1,"rgba(10,22,40,.15)");
-      ctx.fillStyle=g2; ctx.fillRect(0,sh,W,H-sh); ctx.restore();
-
-      mark(ctx,x+40*s,H*0.12,80*s);
-      var fi2=fitLines(ctx,b.t,W-2*x,62*s,"700",2);
-      var iy=H*0.26;
-      txt(ctx,b.line.toUpperCase(),x,iy-fi2.size*0.95,15*s,"rgba(23,54,93,.65)","700",5*s);
-      for(var i2=0;i2<fi2.lines.length;i2++)
-        txt(ctx,fi2.lines[i2],x,iy+i2*fi2.size*1.1,fi2.size,NAVY,"700",0);
-      if(hasTag) tagline(ctx,x,iy+fi2.lines.length*fi2.size*1.1+10*s,W-2*x,fi2.size*0.42,"rgba(23,54,93,.80)",2);
-      lockupLight(ctx,W-x,sh+(H-sh)/2,s*0.95);
-      if(n) txt(ctx,n,x,sh+(H-sh)/2+10*s,34*s,WHITE,"700",0);
-      return;
+    return total;
+  }
+  function photoArea(c,x,y,w,h,dir){
+    c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip();
+    if(bgReady) cover(c,bg,x,y,w,h); else { c.fillStyle="#1A2B44"; c.fillRect(x,y,w,h); }
+    var g = dir==="h" ? c.createLinearGradient(x,0,x+w,0) : c.createLinearGradient(0,y,0,y+h);
+    if(dir==="h"){ g.addColorStop(0,"rgba(8,18,34,.90)"); g.addColorStop(0.6,"rgba(8,18,34,.62)"); g.addColorStop(1,"rgba(8,18,34,.30)"); }
+    else { g.addColorStop(0,"rgba(8,18,34,.18)"); g.addColorStop(0.45,"rgba(8,18,34,.50)"); g.addColorStop(1,"rgba(8,18,34,.90)"); }
+    c.fillStyle=g; c.fillRect(x,y,w,h); c.restore();
+  }
+  function markS(c,cx,cy,sz,sc){ if(sc.light) markLight(c,cx,cy,sz); else mark(c,cx,cy,sz); }
+  function headItems(b,u,onDark){
+    var fg=onDark?WHITE:NAVY, sub=onDark?"rgba(255,255,255,.88)":"rgba(23,54,93,.80)", acc=onDark?SAND:"#8A7748";
+    return [
+      {t:b.line,size:22*u,weight:"700",color:acc,track:5*u,upper:true},
+      {t:b.t,size:84*u,weight:"700",color:fg,lines:2,gap:12*u,lh:1.08},
+      {t:(tag.value||"").trim(),size:30*u,weight:"400",color:sub,lines:2,gap:16*u,lh:1.25}
+    ];
+  }
+  // identité : logo dans un cartouche, ou photo ronde + nom + fonction. Renvoie la largeur occupée.
+  function identity(c,x,cy,maxw,h,u,sc,tone){
+    var n=(nom.value||"").trim(), r=(role.value||"").trim();
+    if(tone==="logo" && state.logo){
+      var cw=Math.min(maxw,h*2.2), im=state.logo, pad=h*0.16;
+      c.save(); c.fillStyle=WHITE; roundRect(c,x,cy-h/2,cw,h,h*0.16); c.fill(); c.restore();
+      var k=Math.min((cw-2*pad)/im.width,(h-2*pad)/im.height);
+      c.drawImage(im,x+(cw-im.width*k)/2,cy-im.height*k/2,im.width*k,im.height*k);
+      return cw;
     }
+    var tx=x, used=0;
+    if(tone!=="logo" && state.photo){ var rad=h/2; avatar(c,x+rad,cy,rad); tx=x+h+22*u; used=h+22*u; }
+    if(!n && !r) return used;
+    var tw=maxw-used; if(tw<40*u) return used;
+    var items=[{t:n,size:40*u,weight:"700",color:sc.fg,lines:2,lh:1.1},{t:r,size:25*u,weight:"400",color:sc.sub,lines:2,gap:6*u,lh:1.2}];
+    var th=stack(c,items,tx,0,tw,h,"top","left",true);
+    stack(c,items,tx,cy-th/2,tw,th,"top","left");
+    var w1=n?Math.min(tw,wTxt(c,n,40*u,"700",0)):0, w2=r?Math.min(tw,wTxt(c,r,25*u,"400",0)):0;
+    return used+Math.max(w1,w2);
+  }
+  // marque + date + heure + mention. align : left | right | center
+  function eventItems(u,sc,full){
+    return [
+      {t:"AÉRO CAMEROUN 2027",size:38*u,weight:"700",color:sc.fg,track:2*u},
+      {t:WHEN+"  ·  "+HOURS,size:24*u,weight:"400",color:sc.fg,lines:1,gap:10*u},
+      {t:CITY+(full?"  ·  Entrée sur réservation":""),size:24*u,weight:"400",color:sc.sub,lines:1,gap:4*u}
+    ];
+  }
+  function eventBlock(c,x,cy,maxw,availH,u,sc,align){
+    var ms=84*u, gap=22*u, items=eventItems(u,sc,true);
+    var tw=maxw-ms-gap, wmax=0, i;
+    var th=stack(c,items,0,0,tw,availH,"top","left",true);
+    // largeur réelle du texte
+    wmax=Math.min(tw,Math.max(wTxt(c,items[0].t,items[0].size,"700",items[0].track),wTxt(c,items[1].t,items[1].size,"400",0),wTxt(c,items[2].t,items[2].size,"400",0)));
+    var bw=ms+gap+wmax, bx=x; if(align==="right") bx=x+maxw-bw; else if(align==="center") bx=x+(maxw-bw)/2;
+    markS(c,bx+ms/2,cy,ms,sc);
+    stack(c,items,bx+ms+gap,cy-Math.min(th,availH)/2,wmax+1,Math.min(th,availH),"top","left");
+    return bw;
+  }
 
-    // ── tonalités photo : present / badge / logo
-    if(tone==="logo") split=H*0.46;
-    photoBand(ctx,W,split,s);
-    ctx.fillStyle=SAND; ctx.fillRect(0,split,W,H-split);
-
-    var fit=fitLines(ctx,b.t,W-2*x-(tone==="badge"?60*s:0),(small?34:56)*s,"700",2);
-    var ty=split-(small?16*s:(hasTag&&tone!=="logo"?108*s:60*s))-(fit.lines.length-1)*fit.size*1.08;
-
-    if(tone==="logo" && !small){
-      // la mention passe en marine sur le sable, la carte blanche prend la vedette
-      var ly=split+ (H-split)*0.22;
-      txt(ctx,b.line.toUpperCase(),x,ly-fit.size*0.95,15*s,"rgba(23,54,93,.60)","700",5*s);
-      for(var i3=0;i3<fit.lines.length;i3++)
-        txt(ctx,fit.lines[i3],x,ly+i3*fit.size*1.08,fit.size,NAVY,"700",0);
-      if(hasTag) tagline(ctx,x,ly+fit.lines.length*fit.size*1.08+6*s,W*0.52,fit.size*0.40,"rgba(23,54,93,.78)",2);
-      var cw=Math.min(W*0.34,360*s), ch=Math.min((H-split)*0.46,200*s);
-      card(ctx,W-x-cw,split+(H-split)*0.30,cw,ch,s*1.2);
-      lockup(ctx,W-x,H-(H-split)*0.14,s*0.85);
-      return;
-    }
-
-    if(tone==="badge" && !small){
-      // la mention dans une pastille sable, comme un badge d'orateur
-      var bw=0;
-      for(var i4=0;i4<fit.lines.length;i4++) bw=Math.max(bw,wTxt(ctx,fit.lines[i4],fit.size,"700",0));
-      var bh=fit.lines.length*fit.size*1.12+34*s, bx=x, by=ty-fit.size*0.92-17*s;
-      ctx.save(); ctx.fillStyle=SAND; roundRect(ctx,bx,by,bw+56*s,bh,bh*0.5); ctx.fill(); ctx.restore();
-      for(var i5=0;i5<fit.lines.length;i5++)
-        txt(ctx,fit.lines[i5],bx+28*s,by+22*s+i5*fit.size*1.12,fit.size,NAVY,"700",0);
-      txt(ctx,b.line.toUpperCase(),x,by-22*s,15*s,"rgba(255,255,255,.88)","700",5*s);
-      if(hasTag) tagline(ctx,x,by+bh+28*s,W-2*x-40*s,fit.size*0.40,"rgba(255,255,255,.92)",2);
+  // formats de publication : photo et message en haut, identité et rendez-vous en bas
+  function drawStack(f,W,H){
+    var b=badge(), tone=b.tone||"photo", sc=scheme(tone), c=ctx;
+    var portrait=H>=W*0.9, tall=H>W*1.4;
+    var u=portrait?(tall?W/1080*1.22:W/1200):Math.min(W/1200,H/640);
+    var m=(portrait?70:54)*u, ph=Math.round(H*(tall?0.56:(portrait?0.54:0.56))), pH=H-ph;
+    photoArea(c,0,0,W,ph,"v");
+    stack(c,headItems(b,u*(portrait?1.25:1.0),true),m,m,W-2*m,ph-2*m+m*0.35,"bottom","left");
+    c.fillStyle=sc.bg; c.fillRect(0,ph,W,pH);
+    c.fillStyle=sc.light?SAND:NAVY; c.fillRect(0,ph,W,Math.max(3,6*u));
+    var hasId=(tone==="logo"&&state.logo)||(tone!=="logo"&&state.photo)||(nom.value||"").trim()||(role.value||"").trim();
+    if(portrait){
+      var top=ph+6*u, ih=Math.min(230*u,pH*0.36);
+      if(hasId){
+        var y1=top+pH*0.27;
+        identity(c,m,y1,W-2*m,ih,u*1.45,sc,tone);
+        c.save(); c.strokeStyle=sc.light?"rgba(255,255,255,.28)":"rgba(23,54,93,.28)"; c.lineWidth=Math.max(1,2*u);
+        c.beginPath(); c.moveTo(m,top+pH*0.52); c.lineTo(W-m,top+pH*0.52); c.stroke(); c.restore();
+        eventBlock(c,m,top+pH*0.76,W-2*m,pH*0.40,u*1.45,sc,"left");
+      } else {
+        eventBlock(c,m,top+pH*0.5,W-2*m,pH*0.7,u*1.3,sc,"center");
+      }
     } else {
-      if(!small) txt(ctx,b.line.toUpperCase(),x,ty-fit.size*0.95,15*s,"rgba(255,255,255,.88)","700",5*s);
-      for(var i6=0;i6<fit.lines.length;i6++)
-        txt(ctx,fit.lines[i6],x,ty+i6*fit.size*1.08,fit.size,WHITE,"700",0);
-      var afterY=ty+(fit.lines.length-1)*fit.size*1.08;
-      if(!small && hasTag)
-        tagline(ctx,x,afterY+fit.size*0.78,W-2*x-(f.k==="story"?0:40*s),fit.size*0.40,"rgba(255,255,255,.90)",2);
+      var cy=ph+6*u+(pH-6*u)/2, ih2=Math.min(pH*0.56,150*u), avail=W-2*m, ev=avail*(hasId?0.52:1);
+      eventBlock(c,m+avail-ev,cy,ev,pH*0.80,u*1.08,sc,hasId?"right":"center");
+      if(hasId) identity(c,m,cy,avail*0.44,ih2,u*1.05,sc,tone);
     }
-
-    var bandH=H-split, cy=split+bandH/2;
-    if(small){ lockupSmall(ctx,W/2,cy,s,W-2*x); return; }
-
-    var used=x;
-    if(avatar(ctx,x+bandH*0.30,cy,bandH*0.30)) used=x+bandH*0.62;
-    var lockW=wTxt(ctx,"AÉRO CAMEROUN",34*s,"700",1.5*s)+46*s;
-    var rx=W-x;
-    lockup(ctx,rx,cy,s);
-    var cardX=used+(used>x?26*s:0), avail=(rx-lockW-36*s)-cardX;
-    var cardH=Math.min(bandH*0.62,104*s);
-    var need=Math.max(wTxt(ctx,n,ro?26*s:28*s,"700",0), ro?wTxt(ctx,ro,18*s,"400",0):0)+62*s;
-    var cardW=state.logo?Math.min(avail,220*s):Math.min(avail,Math.max(need,200*s));
-    if(avail>150*s && (n||state.logo)) card(ctx,cardX,cy-cardH/2,cardW,cardH,s);
   }
 
-  // photo à gauche, bloc sable à droite
+  // bannières de profil : message à gauche sur la photo, rendez-vous à droite
   function drawSplit(f,W,H){
-    var b=badge();
-    var SC={cover:W/1584*0.80, fbcov:W/820*0.42, super:W/728*0.26, board:W/970*0.34};
-    var s=SC[f.k]||0.5;
-    var sandW=Math.round(W*(f.k==="super"?0.40:(f.k==="fbcov"?0.42:0.38)));
-    var photoW=W-sandW;
-
-    ctx.save(); ctx.beginPath(); ctx.rect(0,0,photoW,H); ctx.clip();
-    if(bgReady) cover(ctx,bg,0,0,photoW,H); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,0,photoW,H); }
-    var g=ctx.createLinearGradient(0,0,photoW*0.9,0);
-    g.addColorStop(0,"rgba(10,22,40,.80)"); g.addColorStop(1,"rgba(10,22,40,.05)");
-    ctx.fillStyle=g; ctx.fillRect(0,0,photoW,H);
-    ctx.restore();
-
-    ctx.fillStyle=SAND; ctx.fillRect(photoW,0,sandW,H);
-
-    var x=Math.round(Math.max(12,34*s));
-    var maxw=photoW-2*x;
-    var hasTag=(tag.value||"").trim()!=="";
-    var fit=fitLines(ctx,b.t,maxw,44*s,"700");
-    var line=(H>160);
-    var blockH=fit.lines.length*fit.size*1.1+(line?26*s:0)+(hasTag?fit.size*0.95:0);
-    var ty=H/2-blockH/2+fit.size*0.82;
-    if(line){ txt(ctx,b.line.toUpperCase(),x,ty-fit.size*0.92,13*s,"rgba(255,255,255,.86)","700",4*s); }
-    for(var i=0;i<fit.lines.length;i++)
-      txt(ctx,fit.lines[i],x,ty+i*fit.size*1.1,fit.size,WHITE,"700",0);
-    var lastY=ty+(fit.lines.length-1)*fit.size*1.1;
-    if(hasTag)
-      tagline(ctx,x,lastY+fit.size*0.80,maxw,fit.size*0.42,"rgba(255,255,255,.92)",H>160?2:1);
-
-    lockupSmall(ctx,photoW+sandW/2,H/2,s,sandW-24*s);
+    var b=badge(), tone=b.tone||"photo", sc=scheme(tone), c=ctx, u=H/396;
+    var pw=Math.round(W*0.335), lw=W-pw;
+    photoArea(c,0,0,lw,H,"h");
+    // la photo de profil LinkedIn recouvre le bas gauche : on commence plus à droite
+    var x0=(f.k==="cover")?W*0.215:W*0.05, m=26*u, tw=lw-x0-34*u;
+    var n=(nom.value||"").trim(), r=(role.value||"").trim();
+    var items=headItems(b,u*0.60,true);
+    if(n) items.push({t:n+(r?"  ·  "+r:""),size:19*u,weight:"700",color:WHITE,lines:1,gap:16*u});
+    stack(c,items,x0,m,tw,H-2*m,"center","left");
+    c.fillStyle=sc.bg; c.fillRect(lw,0,pw,H);
+    c.fillStyle=sc.light?SAND:NAVY; c.fillRect(lw,0,Math.max(3,5*u),H);
+    var px=lw+30*u, pww=pw-56*u, ms=62*u;
+    var ev=[
+      {t:"AÉRO CAMEROUN",size:31*u,weight:"700",color:sc.fg,track:2*u},
+      {t:"2027",size:31*u,weight:"700",color:sc.fg,track:3*u,gap:2*u},
+      {t:WHEN,size:20*u,weight:"700",color:sc.fg,lines:1,gap:16*u},
+      {t:HOURS+"  ·  "+CITY,size:20*u,weight:"400",color:sc.fg,lines:1,gap:4*u},
+      {t:"Entrée sur réservation",size:15*u,weight:"700",color:sc.light?SAND:"#8A7748",track:2.2*u,upper:true,gap:16*u}
+    ];
+    var availH=H-2*m-ms-16*u, th=Math.min(stack(c,ev,0,0,pww,availH,"top","center",true),availH);
+    var y0=(H-(ms+16*u+th))/2;
+    markS(c,px+pww/2,y0+ms/2,ms,sc);
+    stack(c,ev,px,y0+ms+16*u,pww,th,"top","center");
   }
 
-  // bannière YouTube : photo plein cadre, tout le contenu dans la zone sûre 1546 x 423
+  // bannière YouTube : photo plein cadre, tout le contenu dans la zone sûre 1546 × 423
   function drawYt(f,W,H){
-    var b=badge(), s=W/1584*0.78;
-    var sw=1546, sh=423, sx=(W-sw)/2, sy=(H-sh)/2;
-
-    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
-    if(bgReady) cover(ctx,bg,0,0,W,H); else { ctx.fillStyle="#1A2B44"; ctx.fillRect(0,0,W,H); }
-    var g=ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,"rgba(10,22,40,.25)"); g.addColorStop(0.5,"rgba(10,22,40,.08)");
-    g.addColorStop(1,"rgba(10,22,40,.35)");
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-    ctx.restore();
-
-    ctx.fillStyle=SAND; ctx.fillRect(0,sy,W,sh);
-
-    var pad=70*s, cy=sy+sh/2;
-    var fit=fitLines(ctx,b.t,sw*0.46,62*s,"700");
-    var ty=cy-((fit.lines.length-1)*fit.size*1.1)/2+fit.size*0.34;
-    txt(ctx,b.line.toUpperCase(),sx+pad,ty-fit.size*1.0,19*s,"rgba(23,54,93,.70)","700",5*s);
-    for(var i=0;i<fit.lines.length;i++)
-      txt(ctx,fit.lines[i],sx+pad,ty+i*fit.size*1.1,fit.size,NAVY,"700",0);
-
-    var lastY=ty+(fit.lines.length-1)*fit.size*1.1;
-    tagline(ctx,sx+pad,lastY+fit.size*0.72,sw*0.46,fit.size*0.36,"rgba(23,54,93,.78)",2);
-
-    lockup(ctx,sx+sw-pad,cy,s*1.25);
-
-    var n=(nom.value||"").trim();
-    if(n) txt(ctx,n,sx+pad,sy+sh-26*s,22*s,"rgba(23,54,93,.80)","400",0);
+    var b=badge(), tone=b.tone||"photo", sc=scheme(tone), c=ctx;
+    c.save(); if(bgReady) cover(c,bg,0,0,W,H); else { c.fillStyle="#1A2B44"; c.fillRect(0,0,W,H); } c.restore();
+    var sw=1546, sh=423, sx=(W-sw)/2, sy=(H-sh)/2, bh=sh+70, by=(H-bh)/2;
+    c.fillStyle=sc.bg; c.fillRect(0,by,W,bh);
+    c.fillStyle=sc.light?SAND:NAVY; c.fillRect(0,by,W,8); c.fillRect(0,by+bh-8,W,8);
+    var u=1.0, lw=sw*0.56, n=(nom.value||"").trim(), r=(role.value||"").trim();
+    var items=[
+      {t:b.line,size:24*u,weight:"700",color:sc.light?SAND:"#8A7748",track:5*u,upper:true},
+      {t:b.t,size:86*u,weight:"700",color:sc.fg,lines:2,gap:12*u,lh:1.08},
+      {t:(tag.value||"").trim(),size:30*u,weight:"400",color:sc.sub,lines:2,gap:16*u,lh:1.25}
+    ];
+    if(n) items.push({t:n+(r?"  ·  "+r:""),size:27*u,weight:"700",color:sc.fg,lines:1,gap:20*u});
+    stack(c,items,sx+10,sy+10,lw-10,sh-20,"center","left");
+    c.save(); c.strokeStyle=sc.light?"rgba(255,255,255,.3)":"rgba(23,54,93,.3)"; c.lineWidth=2;
+    c.beginPath(); c.moveTo(sx+lw+40,sy+40); c.lineTo(sx+lw+40,sy+sh-40); c.stroke(); c.restore();
+    var px=sx+lw+80, pww=sw-lw-90, ms=96;
+    var ev=[
+      {t:"AÉRO CAMEROUN 2027",size:44,weight:"700",color:sc.fg,track:2.5},
+      {t:WHEN,size:32,weight:"700",color:sc.fg,lines:1,gap:22},
+      {t:HOURS+"  ·  "+CITY,size:32,weight:"400",color:sc.fg,lines:1,gap:6},
+      {t:"Entrée sur réservation",size:22,weight:"700",color:sc.light?SAND:"#8A7748",track:3.5,upper:true,gap:22}
+    ];
+    var availH=sh-20-ms-22, th=Math.min(stack(c,ev,0,0,pww,availH,"top","left",true),availH);
+    var y0=sy+(sh-(ms+22+th))/2;
+    markS(c,px+ms/2,y0+ms/2,ms,sc);
+    stack(c,ev,px,y0+ms+22,pww,th,"top","left");
   }
 
   // la marque dans son cadre : carré marine, avion blanc
