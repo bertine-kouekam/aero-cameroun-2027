@@ -422,6 +422,7 @@
 
         <label for="photo">Votre photo (facultatif)</label>
         <input type="file" id="photo" accept="image/*" class="file">
+        <div style="font-size:12.5px;color:#5E6579;margin:-4px 0 10px">La photo affichée est un exemple : choisissez la vôtre pour la remplacer.</div>
 
         <label for="logo">Logo de votre entreprise (facultatif)</label>
         <input type="file" id="logo" accept="image/*" class="file">
@@ -1049,6 +1050,7 @@
     });
   }
   loadInto("photo","photo"); loadInto("logo","logo");
+  var ex=new Image(); ex.onload=function(){ if(!state.photo){ state.photo=ex; draw(); } }; ex.src="exemple.jpg";
   document.getElementById("clearImgs").onclick=function(){
     state.photo=null; state.logo=null;
     document.getElementById("photo").value=""; document.getElementById("logo").value=""; draw();
