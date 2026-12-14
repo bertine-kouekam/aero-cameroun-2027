@@ -447,7 +447,7 @@
 
         <label>Mention</label>
         <div class="chips" id="badges"></div>
-        <div id="logoHint" hidden style="font-size:12.5px;color:#5E6579;margin:8px 0 2px">Visuel partenaire : écrivez le nom de votre entreprise, puis ajoutez votre logo ci-dessous. Il se place dans le rectangle blanc, dans tous les formats.</div>
+        <div id="logoHint" hidden style="font-size:12.5px;color:#5E6579;margin:8px 0 2px">Partenaire ou exposant : ajoutez votre logo ci-dessous. Il se place dans le rectangle blanc « Votre logo ici », dans tous les formats.</div>
 
         <label>Format</label>
         <div class="chips" id="formats"></div>
@@ -774,13 +774,7 @@
     ctx.setTransform(R,0,0,R,0,0);
     document.getElementById("dim").textContent=f.t+" — "+W+" × "+H+" px. "+f.note+".";
     ctx.clearRect(0,0,W,H);
-    if(badge().tone==="logo"){
-      if(f.lay==="ytcov") drawPartnerYt(f,W,H);
-      else if(f.lay==="ad") drawPartnerAd(f,W,H);
-      else if(f.lay==="split") drawPartnerSplit(f,W,H);
-      else drawPartner(f,W,H);
-    }
-    else if(f.lay==="ytcov") drawYt(f,W,H);
+    if(f.lay==="ytcov") drawYt(f,W,H);
     else if(f.lay==="ad") drawAd(f,W,H);
     else if(f.lay==="split") drawSplit(f,W,H);
     else drawStack(f,W,H);
@@ -792,7 +786,7 @@
     var logoBox=document.getElementById("logoBox"), photoBox=document.getElementById("photoBox");
     if(!lb||!hint||!logoBox||!photoBox) return;
     lb.textContent=lg?"Nom de votre entreprise":"Nom";
-    document.getElementById("lbLogo").textContent=lg?"Votre logo (il se place dans le rectangle blanc)":"Logo de votre entreprise (facultatif)";
+    document.getElementById("lbLogo").textContent=lg?"Votre logo":"Logo de votre entreprise (facultatif)";
     document.getElementById("clearImgs").textContent=lg?"Retirer le logo":"Retirer photo et logo";
     hint.hidden=!lg; photoBox.hidden=lg; logoBox.hidden=!lg;
     var want=lg?hint:photoBox;
@@ -861,15 +855,15 @@
   // identité : logo dans un cartouche, ou photo ronde + nom + fonction. Renvoie la largeur occupée.
   function identity(c,x,cy,maxw,h,u,sc,tone){
     var n=(nom.value||"").trim(), r=(role.value||"").trim();
-    if(tone==="logo" && state.logo){
-      var cw=Math.min(maxw,h*2.2), im=state.logo, pad=h*0.16;
-      c.save(); c.fillStyle=WHITE; roundRect(c,x,cy-h/2,cw,h,h*0.16); c.fill(); c.restore();
-      var k=Math.min((cw-2*pad)/im.width,(h-2*pad)/im.height);
-      c.drawImage(im,x+(cw-im.width*k)/2,cy-im.height*k/2,im.width*k,im.height*k);
-      return cw;
-    }
     var tx=x, used=0;
-    if(tone!=="logo" && state.photo){ var rad=h/2; avatar(c,x+rad,cy,rad); tx=x+h+22*u; used=h+22*u; }
+    if(tone==="logo"){
+      if(wantSlot()){
+        var cw=Math.min((n||r)?maxw*0.50:maxw,h*2.2);
+        logoSlot(c,x,cy-h/2,cw,h);
+        tx=x+cw+26*u; used=cw+26*u;
+      }
+    }
+    else if(state.photo){ var rad=h/2; avatar(c,x+rad,cy,rad); tx=x+h+22*u; used=h+22*u; }
     if(!n && !r) return used;
     var tw=maxw-used; if(tw<40*u) return used;
     var items=[{t:n,size:40*u,weight:"700",color:sc.fg,lines:2,lh:1.1},{t:r,size:25*u,weight:"400",color:sc.sub,lines:2,gap:6*u,lh:1.2}];
@@ -898,315 +892,26 @@
     return bw;
   }
 
-  // ───── visuel partenaire / exposant : fond clair, photo, plaque blanche qui reçoit le logo
-  var FN="#0E1B4D", FINK="#1B2559", FGREY="#4A5578", FLINE="#C9D6EE", GOLD="#FF7D00", GOLDT="#F07400", PILL="#FF7D00";
-  var qr=new Image(), qrReady=false; qr.onload=function(){ qrReady=true; draw(); }; qr.src="qr-reservation.png";
-  function rr(c,x,y,w,h,r){
-    r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y);
-    c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
-  }
-  function lightBg(c,W,H){
-    var g=c.createLinearGradient(0,0,W,H);
-    g.addColorStop(0,"#F7FAFF"); g.addColorStop(0.55,"#E6EEFB"); g.addColorStop(1,"#DCE7F7");
-    c.fillStyle=g; c.fillRect(0,0,W,H);
-    var r=c.createRadialGradient(W*0.22,H*0.30,0,W*0.22,H*0.30,Math.max(W,H)*0.55);
-    r.addColorStop(0,"rgba(255,255,255,.85)"); r.addColorStop(1,"rgba(255,255,255,0)");
-    c.fillStyle=r; c.fillRect(0,0,W,H);
-  }
-  function partnerPhoto(c,x,y,w,h,r){
-    var im=bgReady?bg:null;
-    c.save(); rr(c,x,y,w,h,r); c.clip();
-    if(im){ var k=Math.max(w/im.width,h/im.height), dw=im.width*k, dh=im.height*k; c.drawImage(im,x+(w-dw)/2,y+(h-dh)*0.45,dw,dh); }
-    else { c.fillStyle="#1A2B44"; c.fillRect(x,y,w,h); }
-    c.restore();
-  }
-  function flagCM(c,x,y,w,h){
-    c.save(); rr(c,x,y,w,h,h*0.14); c.clip();
-    c.fillStyle="#007A5E"; c.fillRect(x,y,w/3+0.5,h);
-    c.fillStyle="#CE1126"; c.fillRect(x+w/3,y,w/3+0.5,h);
-    c.fillStyle="#FCD116"; c.fillRect(x+2*w/3,y,w/3,h);
-    var cx=x+w/2, cy=y+h/2, R=h*0.21, i; c.beginPath();
-    for(i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rad=(i%2===0)?R:R*0.382; c[i?"lineTo":"moveTo"](cx+rad*Math.cos(a),cy+rad*Math.sin(a)); }
-    c.closePath(); c.fill(); c.restore();
-  }
-  function placeBadge(c,rx,y,h){ // pastille « Douala, Cameroun », alignée à droite sur rx
-    var t="Douala, Cameroun", fs=h*0.42, fw=h*0.72, pad=h*0.30, w=pad+fw+h*0.22+wTxt(c,t,fs,"700",0)+pad*1.1, x=rx-w;
-    c.save(); c.fillStyle="rgba(255,255,255,.96)"; rr(c,x,y,w,h,h/2); c.fill();
-    c.strokeStyle=FLINE; c.lineWidth=1; c.stroke(); c.restore();
-    flagCM(c,x+pad,y+(h-fw*0.66)/2,fw,fw*0.66);
-    txt(c,t,x+pad+fw+h*0.22,y+h/2+fs*0.35,fs,FN,"700",0);
-  }
-  function pillP(c,t,x,y,h,fs){
-    var w=wTxt(c,t,fs,"700",0.5)+h*1.1;
-    c.save(); c.fillStyle=PILL; rr(c,x,y,w,h,h/2); c.fill(); c.restore();
-    txt(c,t,x+h*0.55,y+h/2+fs*0.36,fs,FN,"700",0.5);
-    return w;
-  }
-  function partnerName(){ var n=(nom.value||"").trim(); if(!n||n==="Bertine Kouekam") n="Votre entreprise"; return n.toUpperCase(); }
-  function partnerVerb(b){ return b.k==="expo"?"EXPOSE À":"ACCOMPAGNE"; }
-  function partnerPlaque(c,x,y,w,h){
-    c.save(); c.shadowColor="rgba(14,27,77,.24)"; c.shadowBlur=h*0.16; c.shadowOffsetY=h*0.04;
-    c.fillStyle=WHITE; rr(c,x,y,w,h,h*0.13); c.fill(); c.restore();
-    c.save(); c.strokeStyle=FLINE; c.lineWidth=1.2; rr(c,x,y,w,h,h*0.13); c.stroke(); c.restore();
-    var pad=h*0.15;
+  // ───── emplacement du logo, pour les mentions partenaire et exposant
+  // cartouche blanc : le logo s'y place ; tant qu'aucun logo n'est chargé, l'aperçu montre « Votre logo ici »
+  function wantSlot(){ return badge().tone==="logo" && (!!state.logo || !state.exporting); }
+  function logoSlot(c,x,y,w,h){
+    var r=h*0.16;
     if(state.logo){
-      var im=state.logo, k=Math.min((w-2*pad)/im.width,(h-2*pad)/im.height);
+      var im=state.logo, pad=h*0.16;
+      c.save(); c.fillStyle=WHITE; roundRect(c,x,y,w,h,r); c.fill(); c.restore();
+      var k=Math.min((w-2*pad)/im.width,(h-2*pad)/im.height);
       c.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);
       return;
     }
-    if(state.exporting){ // téléchargé sans logo : le nom de l'entreprise tient lieu de logo
-      var n=partnerName(), f=fitLines(c,n,w-2*pad*1.4,h*0.30,"700",2), ln=f.lines.slice(0,2), lh=f.size*1.14, y0=y+h/2-(ln.length*lh)/2+f.size*0.86;
-      for(var i=0;i<ln.length;i++) txtC(c,ln[i],x+w/2,y0+i*lh,f.size,FN,"700",f.size*0.04);
-      return;
-    }
-    c.save(); c.setLineDash([h*0.07,h*0.05]); c.strokeStyle="#9FB2D6"; c.lineWidth=Math.max(1.5,h*0.012);
-    rr(c,x+pad*0.6,y+pad*0.6,w-pad*1.2,h-pad*1.2,h*0.09); c.stroke(); c.restore();
-    var t1="VOTRE LOGO ICI", s1=fitOne(c,t1,w-pad*3.4,h*0.20,"700",h*0.02);
-    txtC(c,t1,x+w/2,y+h*0.50,s1,"#6F82AD","700",h*0.02*s1/(h*0.20));
-    var t2="Champ « Votre logo »", s2=fitOne(c,t2,w-pad*3.4,h*0.105,"400",0);
-    txtC(c,t2,x+w/2,y+h*0.50+s2*1.7,s2,"#6F82AD","400",0);
-  }
-  function icoCal(c,cx,cy,s){
-    var x=cx-s/2, y=cy-s/2, i, j; c.save(); c.fillStyle=FN;
-    rr(c,x,y+s*0.12,s,s*0.88,s*0.13); c.fill();
-    rr(c,x+s*0.20,y,s*0.13,s*0.24,s*0.05); c.fill(); rr(c,x+s*0.67,y,s*0.13,s*0.24,s*0.05); c.fill();
-    c.fillStyle=WHITE;
-    for(i=0;i<3;i++) for(j=0;j<2;j++){ rr(c,x+s*(0.15+i*0.25),y+s*(0.46+j*0.23),s*0.19,s*0.16,s*0.03); c.fill(); }
-    c.restore();
-  }
-  function icoPin(c,cx,cy,s){
-    var r=s*0.36, ty=cy-s*0.14, a0=Math.PI*0.80, a1=Math.PI*0.20; c.save(); c.fillStyle=FN; c.beginPath();
-    c.arc(cx,ty,r,a0,Math.PI*2+a1,false);
-    c.quadraticCurveTo(cx+r*0.45,cy+s*0.24,cx,cy+s*0.5);
-    c.quadraticCurveTo(cx-r*0.45,cy+s*0.24,cx+r*Math.cos(a0),ty+r*Math.sin(a0));
-    c.closePath(); c.fill();
-    c.fillStyle=WHITE; c.beginPath(); c.arc(cx,ty,r*0.36,0,6.3); c.fill(); c.restore();
-  }
-  function icoTicket(c,cx,cy,s,back){
-    var w=s, h=s*0.68, x=cx-w/2, y=cy-h/2; c.save(); c.fillStyle=FN; rr(c,x,y,w,h,s*0.11); c.fill();
-    c.fillStyle=back; c.beginPath(); c.arc(x,cy,s*0.11,0,6.3); c.fill(); c.beginPath(); c.arc(x+w,cy,s*0.11,0,6.3); c.fill();
-    c.strokeStyle=back; c.lineWidth=s*0.07; rr(c,x+s*0.20,y+s*0.16,w-s*0.40,h-s*0.32,s*0.04); c.stroke(); c.restore();
-  }
-  function infoCards(c,x,y,w,h,gap){
-    var data=[["cal","9 janvier 2027",HOURS],["pin",CITY,"Cameroun"],["tk","Entrée","sur réservation"]];
-    var cw=(w-2*gap)/3, i, fs=Math.min(h*0.245,cw*0.082), ic=h*0.46;
-    for(i=0;i<3;i++){
-      var cx=x+i*(cw+gap);
-      c.save(); c.fillStyle="rgba(255,255,255,.94)"; rr(c,cx,y,cw,h,h*0.15); c.fill();
-      c.strokeStyle=FLINE; c.lineWidth=1.2; c.stroke(); c.restore();
-      var icx=cx+h*0.24+ic/2, icy=y+h/2;
-      if(data[i][0]==="cal") icoCal(c,icx,icy,ic); else if(data[i][0]==="pin") icoPin(c,icx,icy,ic); else icoTicket(c,icx,icy,ic,"#FFFFFF");
-      var lx=cx+h*0.24+ic+h*0.20;
-      c.save(); c.strokeStyle=FN; c.lineWidth=1.2; c.beginPath(); c.moveTo(lx,y+h*0.20); c.lineTo(lx,y+h*0.80); c.stroke(); c.restore();
-      var tx=lx+h*0.16, mw=cx+cw-h*0.12-tx, f1=fitOne(c,data[i][1],mw,fs,"700",0), f2=fitOne(c,data[i][2],mw,fs,"700",0), f=Math.min(f1,f2);
-      txt(c,data[i][1],tx,y+h/2-f*0.22,f,FN,"700",0);
-      txt(c,data[i][2],tx,y+h/2+f*1.02,f,FN,"700",0);
-    }
-  }
-  function headerP(c,x,y,s,maxw){ // marque + titre + sous-titre ; renvoie le bas du bloc
-    var ms=94*s; c.save(); rr(c,x,y,ms,ms,ms*0.17); c.fillStyle=FN; c.fill(); c.restore();
-    plane(c,x+ms/2,y+ms/2,ms*0.30,0,WHITE);
-    c.save(); c.strokeStyle=GOLD; c.lineWidth=Math.max(1.5,2.6*s); c.beginPath(); c.moveTo(x+ms+26*s,y-6*s); c.lineTo(x+ms+26*s,y+ms+6*s); c.stroke(); c.restore();
-    var tx=x+ms+50*s, ts=fitOne(c,"AÉRO CAMEROUN 2027",maxw-(tx-x),60*s,"700",0);
-    var w1=txt(c,"AÉRO CAMEROUN ",tx,y+ts*0.80,ts,FN,"700",0);
-    txt(c,"2027",tx+w1,y+ts*0.80,ts,GOLDT,"700",0);
-    var st="PREMIÈRE ÉDITION  ·  SAMEDI 9 JANVIER 2027  ·  DOUALA", ss=fitOne(c,st,maxw-(tx-x),24*s,"700",1*s);
-    txt(c,st,tx+2*s,y+ts*0.80+ss*1.55,ss,FINK,"700",1*s*ss/(24*s));
-    return y+ms;
-  }
-  function headPartner(c,b,maxw,size){
-    var n=partnerName(), v=partnerVerb(b), ev="AÉRO CAMEROUN 2027";
-    var s2=fitOne(c,n+" "+v,maxw,size,"700",0);
-    if(s2>=size*0.84) return {size:s2, lines:[[n,v],["",ev]]};
-    var f=fitLines(c,n,maxw,size,"700",2), ls=[], i;
-    for(i=0;i<Math.min(2,f.lines.length);i++) ls.push([f.lines[i],""]);
-    ls.push(["",v+" "+ev]);
-    return {size:Math.min(f.size,fitOne(c,v+" "+ev,maxw,size,"700",0)), lines:ls};
-  }
-  function headDraw(c,hd,x,y,maxw,align){ // y = haut du bloc ; renvoie la hauteur
-    var lh=hd.size*1.24, i;
-    for(i=0;i<hd.lines.length;i++){
-      var a=hd.lines[i][0], b2=hd.lines[i][1], wa=a?wTxt(c,a,hd.size,"700",0):0, sp=(a&&b2)?hd.size*0.28:0, wb=b2?wTxt(c,b2,hd.size,"700",0):0;
-      var sx=(align==="center")?x+(maxw-(wa+sp+wb))/2:x, by=y+i*lh+hd.size*0.92;
-      if(a) txt(c,a,sx,by,hd.size,GOLDT,"700",0);
-      if(b2) txt(c,b2,sx+wa+sp,by,hd.size,FN,"700",0);
-    }
-    return hd.lines.length*lh;
-  }
-  function tagP(c,x,y,maxw,size,align,dry){ // accroche, deux lignes au plus ; renvoie la hauteur
-    var t=(tag.value||"").trim(); if(!t) return 0;
-    var f=fitLines(c,t,maxw,size,"400",2), n=Math.min(2,f.lines.length), lh=f.size*1.36, i;
-    if(!dry) for(i=0;i<n;i++){ var w=wTxt(c,f.lines[i],f.size,"400",0); txt(c,f.lines[i],(align==="center")?x+(maxw-w)/2:x,y+i*lh+f.size*0.95,f.size,FINK,"400",0); }
-    return n*lh;
-  }
-  function footerP(c,fy,DW){
-    c.save(); c.fillStyle=GOLD; c.fillRect(36,fy,DW-72,2.4); c.restore();
-    var x=43;
-    if(qrReady){ c.save(); c.imageSmoothingEnabled=false; c.drawImage(qr,x,fy+16,116,116); c.restore(); x+=116+16; }
-    txt(c,"Réservez votre place",x,fy+66,27,FN,"700",0);
-    txt(c,"Scannez le QR code",x,fy+100,22,FGREY,"400",0);
-    var vx=x+wTxt(c,"Réservez votre place",27,"700",0)+26;
-    c.save(); c.fillStyle=GOLD; c.fillRect(vx,fy+24,2,102); c.restore();
-    txt(c,"Co-organisé par",vx+24,fy+42,21,FGREY,"italic 400",0);
-    var l1="2APA  ·  DIVERSE SERVICES INC", l2="TTO SERVICES  ·  NAVELYSE", mw=DW-36-(vx+24), fs=Math.min(fitOne(c,l1,mw,30,"700",0.6),30);
-    txt(c,l1,vx+24,fy+86,fs,FN,"700",0.6); txt(c,l2,vx+24,fy+86+fs*1.42,fs,FN,"700",0.6);
-  }
-  function drawPartner(f,W,H){
-    var b=badge(), c=ctx, lab=(b.k==="expo")?"EXPOSANT":"PARTENAIRE";
-    lightBg(c,W,H);
-    c.save();
-    if(H>=W*0.9){ // carré et story : photo en bandeau, plaque au centre
-      var u=W/1200, DW=1200, DH=H/u; c.scale(u,u);
-      var tall=DH>1700, top=tall?130:0, bot=tall?120:0, big=tall?1.5:1, hb=tall?1.8:1, ex=DH-1200-top-bot;
-      headerP(c,66,top+50,1,DW-66-60);
-      c.save(); c.fillStyle=GOLD; c.fillRect(66,top+176,DW-132,3.2); c.restore();
-      var py=top+202, ph=362+ex*0.46; partnerPhoto(c,36,py,DW-72,ph,26);
-      pillP(c,lab,58,py+22,60*big,27*big);
-      placeBadge(c,DW-36-22,py+26,50*big);
-      var pw=588*big, pl=170*big, ply=py+ph-pl*0.50; partnerPlaque(c,(DW-pw)/2,ply,pw,pl);
-      var fy=DH-bot-151, ch=108*big, cy=fy-36-ch;
-      infoCards(c,36,cy,DW-72,ch,13);
-      var zt=ply+pl+14, zb=cy-14, hd=headPartner(c,b,DW-150,50*hb), hh=hd.lines.length*hd.size*1.24;
-      var th=tagP(c,0,0,DW-200,23*hb,"center",true), tot=hh+(th?12*hb+th:0), y0=zt+Math.max(0,(zb-zt-tot)/2);
-      headDraw(c,hd,75,y0,DW-150,"center");
-      if(th) tagP(c,100,y0+hh+12*hb,DW-200,23*hb,"center");
-      footerP(c,fy,DW);
-    } else { // formats larges : texte à gauche, photo et plaque à droite
-      var u2=Math.min(W/1200,H/630), LW=W/u2, LH=H/u2; c.scale(u2,u2);
-      var m=40; headerP(c,m,30,0.60,LW-2*m);
-      c.save(); c.fillStyle=GOLD; c.fillRect(m,104,LW-2*m,2.6); c.restore();
-      var ch2=66, cy2=LH-28-ch2; infoCards(c,m,cy2,LW-2*m,ch2,12);
-      var rx=LW*0.515, rw=LW-m-rx, ry=128, rh=cy2-22-ry-56;
-      partnerPhoto(c,rx,ry,rw,rh,20);
-      placeBadge(c,rx+rw-14,ry+14,36);
-      var pw2=Math.min(rw-70,470), pl2=142; partnerPlaque(c,rx+(rw-pw2)/2,ry+rh-pl2*0.56,pw2,pl2);
-      var lw=rx-m-34, yy=130;
-      pillP(c,lab,m,yy,42,19); yy+=42+20;
-      var n=partnerName(), v=partnerVerb(b), fn=fitLines(c,n,lw,50,"700",2), sz=Math.min(fn.size,fitOne(c,"AÉRO CAMEROUN 2027",lw,50,"700",0));
-      var ls=[], i; for(i=0;i<Math.min(2,fn.lines.length);i++) ls.push([fn.lines[i],""]);
-      ls.push(["",v]); ls.push(["","AÉRO CAMEROUN 2027"]);
-      var availH=cy2-20-yy, hdl={size:sz,lines:ls}, need=ls.length*sz*1.24+ (tag.value.trim()?62:0);
-      if(need>availH){ hdl.size=sz*Math.max(0.6,availH/need); }
-      yy+=headDraw(c,hdl,m,yy,lw,"left")+8;
-      if(yy+50<cy2-10) tagP(c,m,yy,lw,18,"left");
-    }
-    c.restore();
-  }
-
-
-  // ───── partenaire / exposant dans les bannières et les encarts : la même plaque blanche reçoit le logo
-  function partnerLabel(b){ return (b.k==="expo")?"EXPOSANT":"PARTENAIRE"; }
-  function partnerCap(b){ return (b.k==="expo")?"Exposant à Aéro Cameroun 2027":"Partenaire d’Aéro Cameroun 2027"; }
-  var DLINE="SAMEDI 9 JANVIER 2027  ·  DOUALA  ·  ENTRÉE SUR RÉSERVATION";
-  function lockupP(c,x,y,ms,maxw){ // marque + nom de l'événement sur une ligne ; renvoie la largeur
-    c.save(); rr(c,x,y,ms,ms,ms*0.17); c.fillStyle=FN; c.fill(); c.restore();
-    plane(c,x+ms/2,y+ms/2,ms*0.30,0,WHITE);
-    var tx=x+ms*1.30, ts=fitOne(c,"AÉRO CAMEROUN 2027",maxw-ms*1.30,ms*0.58,"700",0);
-    var w1=txt(c,"AÉRO CAMEROUN ",tx,y+ms/2+ts*0.36,ts,FN,"700",0);
-    var w2=txt(c,"2027",tx+w1,y+ms/2+ts*0.36,ts,GOLDT,"700",0);
-    return ms*1.30+w1+w2;
-  }
-  function pillC(c,t,cx,y,h,fs){ var w=wTxt(c,t,fs,"700",0.5)+h*1.1; pillP(c,t,cx-w/2,y,h,fs); return w; }
-  function headFit(c,b,maxw,size,availH){ // titre « NOM / ACCOMPAGNE / AÉRO CAMEROUN 2027 » qui tient dans la hauteur
-    var hd=headPartner(c,b,maxw,size), k=0;
-    while(hd.lines.length*hd.size*1.24>availH && k<8){ hd=headPartner(c,b,maxw,hd.size*Math.max(0.72,availH/(hd.lines.length*hd.size*1.24))); k++; }
-    return hd;
-  }
-  // bannières de profil : titre à gauche, plaque du logo à droite
-  function drawPartnerSplit(f,W,H){
-    var b=badge(), c=ctx, u=H/396;
-    lightBg(c,W,H);
-    var pw=Math.round(W*0.31), lw=W-pw;
-    c.fillStyle=FN; c.fillRect(lw,0,pw,H);
-    c.fillStyle=GOLD; c.fillRect(lw,0,Math.max(3,5*u),H);
-    var plw=pw-70*u, plh=Math.min(H*0.50,plw*0.52), plx=lw+(pw-plw)/2+2*u, ply=H*0.14;
-    partnerPlaque(c,plx,ply,plw,plh);
-    var cs=fitOne(c,partnerCap(b),plw,19*u,"700",0);
-    txtC(c,partnerCap(b),plx+plw/2,ply+plh+40*u,cs,WHITE,"700",0);
-    txtC(c,"Samedi 9 janvier 2027  ·  Douala",plx+plw/2,ply+plh+72*u,16.5*u,"rgba(255,255,255,.90)","400",0);
-    txtC(c,"ENTRÉE SUR RÉSERVATION",plx+plw/2,ply+plh+102*u,13.5*u,GOLD,"700",1.8*u);
-    // la photo de profil LinkedIn recouvre le bas gauche : on commence plus à droite
-    var x0=(f.k==="cover")?W*0.215:W*0.05, tw=lw-x0-36*u;
-    lockupP(c,x0,34*u,44*u,tw);
-    pillP(c,partnerLabel(b),x0,100*u,38*u,17*u);
-    var t=(tag.value||"").trim(), top=158*u, avail=H-top-(t?74*u:30*u);
-    var hd=headFit(c,b,tw,46*u,avail), hh=headDraw(c,hd,x0,top,tw,"left");
-    if(t) tagP(c,x0,top+hh+6*u,tw,17*u,"left");
-  }
-  // bannière YouTube : tout le contenu dans la zone sûre 1546 × 423
-  function drawPartnerYt(f,W,H){
-    var b=badge(), c=ctx;
-    c.save(); if(bgReady) cover(c,bg,0,0,W,H); else { c.fillStyle="#1A2B44"; c.fillRect(0,0,W,H); } c.restore();
-    c.fillStyle="rgba(14,27,77,.50)"; c.fillRect(0,0,W,H);
-    var sw=1546, sh=423, sx=(W-sw)/2, sy=(H-sh)/2, bh=sh+70, by=(H-bh)/2;
-    c.save(); c.beginPath(); c.rect(0,by,W,bh); c.clip(); lightBg(c,W,H); c.restore();
-    c.fillStyle=GOLD; c.fillRect(0,by,W,8); c.fillRect(0,by+bh-8,W,8);
-    var lw=sw*0.60;
-    lockupP(c,sx+8,sy+8,56,lw-20);
-    pillP(c,partnerLabel(b),sx+8,sy+86,46,21);
-    var hd=headFit(c,b,lw-30,60,sh-150-52);
-    headDraw(c,hd,sx+8,sy+150,lw-30,"left");
-    txt(c,DLINE,sx+10,sy+sh-10,fitOne(c,DLINE,lw-30,20,"700",1),FINK,"700",1);
-    var px=sx+lw+30, pww=sw-lw-40, plh=Math.min(250,pww*0.48), ply=sy+(sh-plh)/2-22;
-    partnerPlaque(c,px,ply,pww,plh);
-    txtC(c,partnerCap(b),px+pww/2,ply+plh+44,24,FGREY,"700",0.4);
-  }
-  // encarts publicitaires
-  function drawPartnerAd(f,W,H){
-    if(f.k==="sky") return drawPartnerSky(W,H);
-    if(f.k==="mpu") return drawPartnerMpu(W,H);
-    return drawPartnerStrip(f,W,H);
-  }
-  function drawPartnerSky(W,H){
-    var u=W/160, b=badge(), c=ctx, ms=42*u;
-    lightBg(c,W,H);
-    c.save(); rr(c,W/2-ms/2,16*u,ms,ms,ms*0.17); c.fillStyle=FN; c.fill(); c.restore(); plane(c,W/2,16*u+ms/2,ms*0.30,0,WHITE);
-    txtC(c,"AÉRO CAMEROUN",W/2,80*u,15*u,FN,"700",0.3*u); txtC(c,"2027",W/2,101*u,19*u,GOLDT,"700",1*u);
-    c.fillStyle=GOLD; c.fillRect(22*u,112*u,W-44*u,2*u);
-    pillC(c,partnerLabel(b),W/2,128*u,26*u,11.5*u);
-    partnerPlaque(c,10*u,172*u,W-20*u,96*u);
-    var n=partnerName(), v=partnerVerb(b), y=298*u, mw=W-20*u, fn=fitLines(c,n,mw,18*u,"700",3), i;
-    for(i=0;i<Math.min(3,fn.lines.length);i++){ txtC(c,fn.lines[i],W/2,y,fn.size,GOLDT,"700",0); y+=fn.size*1.2; }
-    y+=3*u; var s2=Math.min(fitOne(c,v,mw,16*u,"700",0),fitOne(c,"AÉRO CAMEROUN",mw,16*u,"700",0));
-    txtC(c,v,W/2,y,s2,FN,"700",0); y+=s2*1.25; txtC(c,"AÉRO CAMEROUN",W/2,y,s2,FN,"700",0); y+=s2*1.25; txtC(c,"2027",W/2,y,s2,FN,"700",0);
-    var py=y+16*u, ph=(H-108*u)-py; if(ph>36*u) partnerPhoto(c,10*u,py,W-20*u,ph,9*u);
-    txtC(c,"SAMEDI 9 JANVIER 2027",W/2,H-88*u,10.5*u,FN,"700",0.3*u);
-    txtC(c,"DOUALA, CAMEROUN",W/2,H-70*u,10.5*u,FINK,"400",0.3*u);
-    txtC(c,"11 h – 13 h 30",W/2,H-52*u,10.5*u,FINK,"400",0.3*u);
-    c.fillStyle=FN; c.fillRect(0,H-34*u,W,34*u);
-    txtC(c,"ENTRÉE SUR RÉSERVATION",W/2,H-13*u,9.5*u,WHITE,"700",0.8*u);
-  }
-  function drawPartnerMpu(W,H){
-    var u=W/300, b=badge(), c=ctx;
-    lightBg(c,W,H);
-    lockupP(c,40*u,10*u,28*u,W-80*u);
-    partnerPlaque(c,40*u,48*u,W-80*u,84*u);
-    var hd=headFit(c,b,W-28*u,19*u,66*u); headDraw(c,hd,14*u,142*u,W-28*u,"center");
-    c.fillStyle=FN; c.fillRect(0,H-32*u,W,32*u);
-    var dl="9 JANVIER 2027  ·  DOUALA  ·  SUR RÉSERVATION";
-    txtC(c,dl,W/2,H-12*u,fitOne(c,dl,W-20*u,9.5*u,"700",0.5*u),WHITE,"700",0.5*u);
-  }
-  function drawPartnerStrip(f,W,H){
-    var big=(f.k==="board"), u=big?(W/970):(W/728), b=badge(), c=ctx;
-    lightBg(c,W,H);
-    if(big){
-      partnerPlaque(c,24*u,34*u,290*u,H-68*u);
-      var x=342*u, mw=W-x-26*u, lab=partnerLabel(b), pwid=wTxt(c,lab,14*u,"700",0.5)+30*u*1.1;
-      lockupP(c,x,24*u,36*u,mw-pwid-20*u);
-      pillP(c,lab,W-26*u-pwid,27*u,30*u,14*u);
-      c.fillStyle=GOLD; c.fillRect(x,72*u,mw,2*u);
-      var hd=headFit(c,b,mw,36*u,H-86*u-44*u); headDraw(c,hd,x,84*u,mw,"left");
-      txt(c,DLINE,x,H-22*u,fitOne(c,DLINE,mw,13*u,"700",0.8*u),FINK,"700",0.8*u);
-    } else {
-      partnerPlaque(c,8*u,8*u,150*u,H-16*u);
-      var rw=196*u, rx=W-rw-10*u, x2=170*u, mw2=rx-x2-16*u;
-      var hd2=headFit(c,b,mw2,21*u,H-22*u), hh=hd2.lines.length*hd2.size*1.24;
-      headDraw(c,hd2,x2,(H-hh)/2,mw2,"left");
-      c.fillStyle=GOLD; c.fillRect(rx-9*u,12*u,1.6*u,H-24*u);
-      lockupP(c,rx,10*u,24*u,rw);
-      txt(c,"SAMEDI 9 JANVIER 2027  ·  DOUALA",rx,58*u,fitOne(c,"SAMEDI 9 JANVIER 2027  ·  DOUALA",rw,9.5*u,"700",0.3*u),FN,"700",0.3*u);
-      txt(c,"ENTRÉE SUR RÉSERVATION",rx,76*u,8.5*u,GOLDT,"700",0.8*u);
-    }
+    if(state.exporting) return;
+    var i=h*0.08, lbl="VOTRE LOGO ICI";
+    c.save(); c.fillStyle="rgba(255,255,255,.94)"; roundRect(c,x,y,w,h,r); c.fill();
+    c.strokeStyle="rgba(23,54,93,.55)"; c.lineWidth=Math.max(0.8,h*0.022); c.setLineDash([h*0.10,h*0.07]);
+    roundRect(c,x+i,y+i,w-2*i,h-2*i,r*0.7); c.stroke(); c.restore();
+    var sz=Math.min(h*0.24,(w-4*i)/9.2);
+    var tw=wTxt(c,lbl,sz,"700",sz*0.08);
+    txt(c,lbl,x+(w-tw)/2,y+h/2+sz*0.36,sz,"rgba(23,54,93,.78)","700",sz*0.08);
   }
 
   // formats de publication : photo et message en haut, identité et rendez-vous en bas
@@ -1219,7 +924,7 @@
     stack(c,headItems(b,u*(portrait?1.25:1.0),true),m,m,W-2*m,ph-2*m+m*0.35,"bottom","left");
     c.fillStyle=sc.bg; c.fillRect(0,ph,W,pH);
     c.fillStyle=sc.light?SAND:NAVY; c.fillRect(0,ph,W,Math.max(3,6*u));
-    var hasId=(tone==="logo"&&state.logo)||(tone!=="logo"&&state.photo)||(nom.value||"").trim()||(role.value||"").trim();
+    var hasId=(tone==="logo"&&wantSlot())||(tone!=="logo"&&state.photo)||(nom.value||"").trim()||(role.value||"").trim();
     if(portrait){
       var top=ph+6*u, ih=Math.min(230*u,pH*0.36);
       if(hasId){
@@ -1248,7 +953,12 @@
     var n=(nom.value||"").trim(), r=(role.value||"").trim();
     var items=headItems(b,u*0.60,true);
     if(n) items.push({t:n+(r?"  ·  "+r:""),size:19*u,weight:"700",color:WHITE,lines:1,gap:16*u});
-    stack(c,items,x0,m,tw,H-2*m,"center","left");
+    if(wantSlot()){
+      var lh=72*u, lg=16*u, av=H-2*m-lh-lg, th0=Math.min(stack(c,items,0,0,tw,av,"top","left",true),av), ys=(H-(th0+lg+lh))/2;
+      stack(c,items,x0,ys,tw,av,"top","left");
+      logoSlot(c,x0,ys+th0+lg,Math.min(tw,lh*2.5),lh);
+    }
+    else stack(c,items,x0,m,tw,H-2*m,"center","left");
     c.fillStyle=sc.bg; c.fillRect(lw,0,pw,H);
     c.fillStyle=sc.light?SAND:NAVY; c.fillRect(lw,0,Math.max(3,5*u),H);
     var px=lw+30*u, pww=pw-56*u, ms=62*u;
@@ -1279,7 +989,12 @@
       {t:(tag.value||"").trim(),size:30*u,weight:"400",color:sc.sub,lines:2,gap:16*u,lh:1.25}
     ];
     if(n) items.push({t:n+(r?"  ·  "+r:""),size:27*u,weight:"700",color:sc.fg,lines:1,gap:20*u});
-    stack(c,items,sx+10,sy+10,lw-10,sh-20,"center","left");
+    if(wantSlot()){
+      var lh=92, lg=20, av=sh-20-lh-lg, th0=Math.min(stack(c,items,0,0,lw-10,av,"top","left",true),av), ys=sy+(sh-(th0+lg+lh))/2;
+      stack(c,items,sx+10,ys,lw-10,av,"top","left");
+      logoSlot(c,sx+10,ys+th0+lg,lh*2.5,lh);
+    }
+    else stack(c,items,sx+10,sy+10,lw-10,sh-20,"center","left");
     c.save(); c.strokeStyle=sc.light?"rgba(255,255,255,.3)":"rgba(23,54,93,.3)"; c.lineWidth=2;
     c.beginPath(); c.moveTo(sx+lw+40,sy+40); c.lineTo(sx+lw+40,sy+sh-40); c.stroke(); c.restore();
     var px=sx+lw+80, pww=sw-lw-90, ms=96;
@@ -1337,6 +1052,7 @@
       var ty=y+16*u;
       for(var j=0;j<ft.lines.length && ty<py-6*u;j++){ txtC(ctx,ft.lines[j],W/2,ty,ft.size,NAVY,"700",0); ty+=ft.size*1.2; }
     }
+    if(wantSlot()) logoSlot(ctx,10*u,py+ph/2-28*u,W-20*u,56*u);
     var by=py+ph;
     ctx.fillStyle=SAND; ctx.fillRect(0,by,W,H-by);
     txtC(ctx,DATEL,W/2,by+26*u,11*u,NAVY,"700",0.4*u);
@@ -1364,6 +1080,7 @@
       var ty=top+30*u;
       for(var i=0;i<ft.lines.length;i++){ txt(ctx,ft.lines[i],14*u,ty,ft.size,WHITE,"700",0); ty+=ft.size*1.18; }
     }
+    if(wantSlot()) logoSlot(ctx,W-14*u-108*u,bot-10*u-46*u,108*u,46*u);
     txtC(ctx,"AÉRO CAMEROUN 2027",W/2,bot+20*u,14*u,NAVY,"700",0.8*u);
     txtC(ctx,FACTS,W/2,bot+36*u,10*u,"rgba(23,54,93,.80)","700",0.8*u);
   }
@@ -1391,9 +1108,14 @@
     for(var i=0;i<fw.lines.length;i++){ txt(ctx,fw.lines[i],wx,wy+i*fw.size*1.08,fw.size,NAVY,"700",0.5*u); }
     txt(ctx,"2027",wx,wy+fw.lines.length*fw.size*1.08,fw.size,NAVY,"700",1.2*u);
 
-    var x=sandW+P.pad*u*1.4, maxw=(W-x)-P.pad*u*1.4;
+    var x=sandW+P.pad*u*1.4, maxw=(W-x)-P.pad*u*1.4, tmax=maxw*0.82;
+    if(wantSlot()){
+      var lw2=(big?196:118)*u, lh2=(big?90:50)*u;
+      logoSlot(ctx,W-P.pad*u-lw2,(H-lh2)/2-(big?12:8)*u,lw2,lh2);
+      tmax=Math.min(tmax,maxw-lw2-(big?26:16)*u);
+    }
     if(t){
-      var ft=fitLines(ctx,t,maxw*0.82,P.strap*u,"700",big?3:2);
+      var ft=fitLines(ctx,t,tmax,P.strap*u,"700",big?3:2);
       var th=ft.lines.length*ft.size*1.14;
       var ty=H/2-th/2+ft.size*0.78-(big?6*u:3*u);
       for(var j=0;j<ft.lines.length;j++) txt(ctx,ft.lines[j],x,ty+j*ft.size*1.14,ft.size,WHITE,"700",0);
