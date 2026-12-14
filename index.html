@@ -123,6 +123,7 @@
   details p{margin:0 0 16px;color:#3C4458;max-width:75ch}
   .soon{background:#fff;border:1px dashed #C9B47A;border-radius:14px;padding:26px;text-align:center}
   .soon p{max-width:60ch;margin:0 auto 16px;color:#3C4458}
+.flyers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:900px;align-items:start}.flyers .fly{min-width:0}
 </style>
 </head>
 <body>
@@ -304,6 +305,7 @@
       <div class="w"><img src="logo-2apa.jpg" alt="2APA, Association Africaine des Professionnels de l'Aéronautique"></div>
       <div class="w"><img src="logo-diverse-services.png" alt="Diverse Services INC"></div>
       <div class="w"><img src="logo-iuget.png" alt="IUGET, Institut Universitaire des Grandes Écoles des Tropiques"></div>
+      <div class="w"><img src="logo-expertiz.png" alt="EXPERTIZ"></div>
     </div>
     <div class="soon">
       <p>Les autres noms seront annoncés ici au fur et à mesure des confirmations. Votre entreprise peut être la prochaine de la liste.</p>
@@ -409,6 +411,7 @@
       <div class="w"><img src="logo-2apa.jpg" alt="2APA, Association Africaine des Professionnels de l'Aéronautique"></div>
       <div class="w"><img src="logo-diverse-services.png" alt="Diverse Services INC"></div>
       <div class="w"><img src="logo-iuget.png" alt="IUGET, Institut Universitaire des Grandes Écoles des Tropiques"></div>
+      <div class="w"><img src="logo-expertiz.png" alt="EXPERTIZ"></div>
     </div>
     <div class="soon"><p>More names will be announced here as confirmations arrive. Your company can be next on the list.</p>
       <a class="btn" href="#exposer-en">Exhibit or sponsor</a></div>
@@ -444,7 +447,7 @@
 
         <label>Mention</label>
         <div class="chips" id="badges"></div>
-        <div id="logoHint" hidden style="font-size:12.5px;color:#5E6579;margin:8px 0 2px">Visuel partenaire : écrivez le nom de votre entreprise et ajoutez votre logo, il se place dans la plaque blanche.</div>
+        <div id="logoHint" hidden style="font-size:12.5px;color:#5E6579;margin:8px 0 2px">Visuel partenaire : écrivez le nom de votre entreprise, puis ajoutez votre logo ci-dessous. Il se place dans le rectangle blanc, dans tous les formats.</div>
 
         <label>Format</label>
         <div class="chips" id="formats"></div>
@@ -485,11 +488,19 @@
   </section>
 
   <section id="flyer">
-    <h3><span class="fr">FLYER À PARTAGER</span><span class="en">FLYER TO SHARE</span></h3>
-    <h4><span class="fr">Le flyer officiel de la conférence</span><span class="en">The official conference flyer</span></h4>
-    <p class="lead"><span class="fr">Format carré, prêt à publier sur LinkedIn, Facebook, WhatsApp ou Instagram.</span><span class="en">Square format, ready to post on LinkedIn, Facebook, WhatsApp or Instagram.</span></p>
-    <div class="film" style="max-width:420px;background:none"><img src="flyer-aero-cameroun-2027-apercu.jpg" alt="Flyer Aéro Cameroun 2027" style="display:block;width:100%;height:auto;border-radius:16px"></div>
-    <div class="row" style="margin-top:14px"><a class="btn" href="flyer-aero-cameroun-2027.jpg" download="Aero_Cameroun_2027_Flyer.jpg"><span class="fr">Télécharger le flyer</span><span class="en">Download the flyer</span></a></div>
+    <h3><span class="fr">FLYERS À PARTAGER</span><span class="en">FLYERS TO SHARE</span></h3>
+    <h4><span class="fr">Les deux flyers officiels de la conférence</span><span class="en">The two official conference flyers</span></h4>
+    <p class="lead"><span class="fr">Choisissez celui que vous préférez, ou publiez les deux. Le premier est carré, pour LinkedIn, Facebook, WhatsApp ou Instagram. Le second est au format A4, à publier ou à imprimer.</span><span class="en">Pick the one you prefer, or post both. The first is square, for LinkedIn, Facebook, WhatsApp or Instagram. The second is A4, to post or to print.</span></p>
+    <div class="flyers">
+      <div class="fly">
+        <div class="film" style="background:none"><img src="flyer-aero-cameroun-2027-apercu.jpg" alt="Flyer carré Aéro Cameroun 2027" style="display:block;width:100%;height:auto;border-radius:16px"></div>
+        <div class="row" style="margin-top:14px"><a class="btn" href="flyer-aero-cameroun-2027.jpg" download="Aero_Cameroun_2027_Flyer.jpg"><span class="fr">Télécharger le flyer carré</span><span class="en">Download the square flyer</span></a></div>
+      </div>
+      <div class="fly">
+        <div class="film" style="background:none"><img src="flyer-save-the-date-apercu.jpg" alt="Flyer « Save the date » Aéro Cameroun 2027" style="display:block;width:100%;height:auto;border-radius:16px"></div>
+        <div class="row" style="margin-top:14px"><a class="btn" href="flyer-save-the-date.jpg" download="Aero_Cameroun_2027_Flyer_Save_the_date.jpg"><span class="fr">Télécharger l’image</span><span class="en">Download the image</span></a><a class="btn ghost" href="flyer-save-the-date-A4.pdf" download="Aero_Cameroun_2027_Flyer_A4_a_imprimer.pdf"><span class="fr">PDF A4 à imprimer</span><span class="en">A4 PDF to print</span></a></div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -763,10 +774,15 @@
     ctx.setTransform(R,0,0,R,0,0);
     document.getElementById("dim").textContent=f.t+" — "+W+" × "+H+" px. "+f.note+".";
     ctx.clearRect(0,0,W,H);
-    if(f.lay==="ytcov") drawYt(f,W,H);
+    if(badge().tone==="logo"){
+      if(f.lay==="ytcov") drawPartnerYt(f,W,H);
+      else if(f.lay==="ad") drawPartnerAd(f,W,H);
+      else if(f.lay==="split") drawPartnerSplit(f,W,H);
+      else drawPartner(f,W,H);
+    }
+    else if(f.lay==="ytcov") drawYt(f,W,H);
     else if(f.lay==="ad") drawAd(f,W,H);
     else if(f.lay==="split") drawSplit(f,W,H);
-    else if(badge().tone==="logo") drawPartner(f,W,H);
     else drawStack(f,W,H);
     syncUi();
   }
@@ -776,9 +792,9 @@
     var logoBox=document.getElementById("logoBox"), photoBox=document.getElementById("photoBox");
     if(!lb||!hint||!logoBox||!photoBox) return;
     lb.textContent=lg?"Nom de votre entreprise":"Nom";
-    document.getElementById("lbPhoto").textContent=lg?"Photo du visuel (facultatif)":"Votre photo (facultatif)";
-    document.getElementById("lbLogo").textContent=lg?"Logo de votre entreprise":"Logo de votre entreprise (facultatif)";
-    hint.hidden=!lg;
+    document.getElementById("lbLogo").textContent=lg?"Votre logo (il se place dans le rectangle blanc)":"Logo de votre entreprise (facultatif)";
+    document.getElementById("clearImgs").textContent=lg?"Retirer le logo":"Retirer photo et logo";
+    hint.hidden=!lg; photoBox.hidden=lg; logoBox.hidden=!lg;
     var want=lg?hint:photoBox;
     if(logoBox.previousElementSibling!==want) want.insertAdjacentElement("afterend",logoBox);
   }
@@ -898,7 +914,7 @@
     c.fillStyle=r; c.fillRect(0,0,W,H);
   }
   function partnerPhoto(c,x,y,w,h,r){
-    var im=(state.photo&&state.photo!==ex)?state.photo:(bgReady?bg:null);
+    var im=bgReady?bg:null;
     c.save(); rr(c,x,y,w,h,r); c.clip();
     if(im){ var k=Math.max(w/im.width,h/im.height), dw=im.width*k, dh=im.height*k; c.drawImage(im,x+(w-dw)/2,y+(h-dh)*0.45,dw,dh); }
     else { c.fillStyle="#1A2B44"; c.fillRect(x,y,w,h); }
@@ -947,7 +963,7 @@
     rr(c,x+pad*0.6,y+pad*0.6,w-pad*1.2,h-pad*1.2,h*0.09); c.stroke(); c.restore();
     var t1="VOTRE LOGO ICI", s1=fitOne(c,t1,w-pad*3.4,h*0.20,"700",h*0.02);
     txtC(c,t1,x+w/2,y+h*0.50,s1,"#6F82AD","700",h*0.02*s1/(h*0.20));
-    var t2="Champ « Logo de votre entreprise »", s2=fitOne(c,t2,w-pad*3.4,h*0.105,"400",0);
+    var t2="Champ « Votre logo »", s2=fitOne(c,t2,w-pad*3.4,h*0.105,"400",0);
     txtC(c,t2,x+w/2,y+h*0.50+s2*1.7,s2,"#6F82AD","400",0);
   }
   function icoCal(c,cx,cy,s){
@@ -1075,6 +1091,122 @@
       if(yy+50<cy2-10) tagP(c,m,yy,lw,18,"left");
     }
     c.restore();
+  }
+
+
+  // ───── partenaire / exposant dans les bannières et les encarts : la même plaque blanche reçoit le logo
+  function partnerLabel(b){ return (b.k==="expo")?"EXPOSANT":"PARTENAIRE"; }
+  function partnerCap(b){ return (b.k==="expo")?"Exposant à Aéro Cameroun 2027":"Partenaire d’Aéro Cameroun 2027"; }
+  var DLINE="SAMEDI 9 JANVIER 2027  ·  DOUALA  ·  ENTRÉE SUR RÉSERVATION";
+  function lockupP(c,x,y,ms,maxw){ // marque + nom de l'événement sur une ligne ; renvoie la largeur
+    c.save(); rr(c,x,y,ms,ms,ms*0.17); c.fillStyle=FN; c.fill(); c.restore();
+    plane(c,x+ms/2,y+ms/2,ms*0.30,0,WHITE);
+    var tx=x+ms*1.30, ts=fitOne(c,"AÉRO CAMEROUN 2027",maxw-ms*1.30,ms*0.58,"700",0);
+    var w1=txt(c,"AÉRO CAMEROUN ",tx,y+ms/2+ts*0.36,ts,FN,"700",0);
+    var w2=txt(c,"2027",tx+w1,y+ms/2+ts*0.36,ts,GOLDT,"700",0);
+    return ms*1.30+w1+w2;
+  }
+  function pillC(c,t,cx,y,h,fs){ var w=wTxt(c,t,fs,"700",0.5)+h*1.1; pillP(c,t,cx-w/2,y,h,fs); return w; }
+  function headFit(c,b,maxw,size,availH){ // titre « NOM / ACCOMPAGNE / AÉRO CAMEROUN 2027 » qui tient dans la hauteur
+    var hd=headPartner(c,b,maxw,size), k=0;
+    while(hd.lines.length*hd.size*1.24>availH && k<8){ hd=headPartner(c,b,maxw,hd.size*Math.max(0.72,availH/(hd.lines.length*hd.size*1.24))); k++; }
+    return hd;
+  }
+  // bannières de profil : titre à gauche, plaque du logo à droite
+  function drawPartnerSplit(f,W,H){
+    var b=badge(), c=ctx, u=H/396;
+    lightBg(c,W,H);
+    var pw=Math.round(W*0.31), lw=W-pw;
+    c.fillStyle=FN; c.fillRect(lw,0,pw,H);
+    c.fillStyle=GOLD; c.fillRect(lw,0,Math.max(3,5*u),H);
+    var plw=pw-70*u, plh=Math.min(H*0.50,plw*0.52), plx=lw+(pw-plw)/2+2*u, ply=H*0.14;
+    partnerPlaque(c,plx,ply,plw,plh);
+    var cs=fitOne(c,partnerCap(b),plw,19*u,"700",0);
+    txtC(c,partnerCap(b),plx+plw/2,ply+plh+40*u,cs,WHITE,"700",0);
+    txtC(c,"Samedi 9 janvier 2027  ·  Douala",plx+plw/2,ply+plh+72*u,16.5*u,"rgba(255,255,255,.90)","400",0);
+    txtC(c,"ENTRÉE SUR RÉSERVATION",plx+plw/2,ply+plh+102*u,13.5*u,GOLD,"700",1.8*u);
+    // la photo de profil LinkedIn recouvre le bas gauche : on commence plus à droite
+    var x0=(f.k==="cover")?W*0.215:W*0.05, tw=lw-x0-36*u;
+    lockupP(c,x0,34*u,44*u,tw);
+    pillP(c,partnerLabel(b),x0,100*u,38*u,17*u);
+    var t=(tag.value||"").trim(), top=158*u, avail=H-top-(t?74*u:30*u);
+    var hd=headFit(c,b,tw,46*u,avail), hh=headDraw(c,hd,x0,top,tw,"left");
+    if(t) tagP(c,x0,top+hh+6*u,tw,17*u,"left");
+  }
+  // bannière YouTube : tout le contenu dans la zone sûre 1546 × 423
+  function drawPartnerYt(f,W,H){
+    var b=badge(), c=ctx;
+    c.save(); if(bgReady) cover(c,bg,0,0,W,H); else { c.fillStyle="#1A2B44"; c.fillRect(0,0,W,H); } c.restore();
+    c.fillStyle="rgba(14,27,77,.50)"; c.fillRect(0,0,W,H);
+    var sw=1546, sh=423, sx=(W-sw)/2, sy=(H-sh)/2, bh=sh+70, by=(H-bh)/2;
+    c.save(); c.beginPath(); c.rect(0,by,W,bh); c.clip(); lightBg(c,W,H); c.restore();
+    c.fillStyle=GOLD; c.fillRect(0,by,W,8); c.fillRect(0,by+bh-8,W,8);
+    var lw=sw*0.60;
+    lockupP(c,sx+8,sy+8,56,lw-20);
+    pillP(c,partnerLabel(b),sx+8,sy+86,46,21);
+    var hd=headFit(c,b,lw-30,60,sh-150-52);
+    headDraw(c,hd,sx+8,sy+150,lw-30,"left");
+    txt(c,DLINE,sx+10,sy+sh-10,fitOne(c,DLINE,lw-30,20,"700",1),FINK,"700",1);
+    var px=sx+lw+30, pww=sw-lw-40, plh=Math.min(250,pww*0.48), ply=sy+(sh-plh)/2-22;
+    partnerPlaque(c,px,ply,pww,plh);
+    txtC(c,partnerCap(b),px+pww/2,ply+plh+44,24,FGREY,"700",0.4);
+  }
+  // encarts publicitaires
+  function drawPartnerAd(f,W,H){
+    if(f.k==="sky") return drawPartnerSky(W,H);
+    if(f.k==="mpu") return drawPartnerMpu(W,H);
+    return drawPartnerStrip(f,W,H);
+  }
+  function drawPartnerSky(W,H){
+    var u=W/160, b=badge(), c=ctx, ms=42*u;
+    lightBg(c,W,H);
+    c.save(); rr(c,W/2-ms/2,16*u,ms,ms,ms*0.17); c.fillStyle=FN; c.fill(); c.restore(); plane(c,W/2,16*u+ms/2,ms*0.30,0,WHITE);
+    txtC(c,"AÉRO CAMEROUN",W/2,80*u,15*u,FN,"700",0.3*u); txtC(c,"2027",W/2,101*u,19*u,GOLDT,"700",1*u);
+    c.fillStyle=GOLD; c.fillRect(22*u,112*u,W-44*u,2*u);
+    pillC(c,partnerLabel(b),W/2,128*u,26*u,11.5*u);
+    partnerPlaque(c,10*u,172*u,W-20*u,96*u);
+    var n=partnerName(), v=partnerVerb(b), y=298*u, mw=W-20*u, fn=fitLines(c,n,mw,18*u,"700",3), i;
+    for(i=0;i<Math.min(3,fn.lines.length);i++){ txtC(c,fn.lines[i],W/2,y,fn.size,GOLDT,"700",0); y+=fn.size*1.2; }
+    y+=3*u; var s2=Math.min(fitOne(c,v,mw,16*u,"700",0),fitOne(c,"AÉRO CAMEROUN",mw,16*u,"700",0));
+    txtC(c,v,W/2,y,s2,FN,"700",0); y+=s2*1.25; txtC(c,"AÉRO CAMEROUN",W/2,y,s2,FN,"700",0); y+=s2*1.25; txtC(c,"2027",W/2,y,s2,FN,"700",0);
+    var py=y+16*u, ph=(H-108*u)-py; if(ph>36*u) partnerPhoto(c,10*u,py,W-20*u,ph,9*u);
+    txtC(c,"SAMEDI 9 JANVIER 2027",W/2,H-88*u,10.5*u,FN,"700",0.3*u);
+    txtC(c,"DOUALA, CAMEROUN",W/2,H-70*u,10.5*u,FINK,"400",0.3*u);
+    txtC(c,"11 h – 13 h 30",W/2,H-52*u,10.5*u,FINK,"400",0.3*u);
+    c.fillStyle=FN; c.fillRect(0,H-34*u,W,34*u);
+    txtC(c,"ENTRÉE SUR RÉSERVATION",W/2,H-13*u,9.5*u,WHITE,"700",0.8*u);
+  }
+  function drawPartnerMpu(W,H){
+    var u=W/300, b=badge(), c=ctx;
+    lightBg(c,W,H);
+    lockupP(c,40*u,10*u,28*u,W-80*u);
+    partnerPlaque(c,40*u,48*u,W-80*u,84*u);
+    var hd=headFit(c,b,W-28*u,19*u,66*u); headDraw(c,hd,14*u,142*u,W-28*u,"center");
+    c.fillStyle=FN; c.fillRect(0,H-32*u,W,32*u);
+    var dl="9 JANVIER 2027  ·  DOUALA  ·  SUR RÉSERVATION";
+    txtC(c,dl,W/2,H-12*u,fitOne(c,dl,W-20*u,9.5*u,"700",0.5*u),WHITE,"700",0.5*u);
+  }
+  function drawPartnerStrip(f,W,H){
+    var big=(f.k==="board"), u=big?(W/970):(W/728), b=badge(), c=ctx;
+    lightBg(c,W,H);
+    if(big){
+      partnerPlaque(c,24*u,34*u,290*u,H-68*u);
+      var x=342*u, mw=W-x-26*u, lab=partnerLabel(b), pwid=wTxt(c,lab,14*u,"700",0.5)+30*u*1.1;
+      lockupP(c,x,24*u,36*u,mw-pwid-20*u);
+      pillP(c,lab,W-26*u-pwid,27*u,30*u,14*u);
+      c.fillStyle=GOLD; c.fillRect(x,72*u,mw,2*u);
+      var hd=headFit(c,b,mw,36*u,H-86*u-44*u); headDraw(c,hd,x,84*u,mw,"left");
+      txt(c,DLINE,x,H-22*u,fitOne(c,DLINE,mw,13*u,"700",0.8*u),FINK,"700",0.8*u);
+    } else {
+      partnerPlaque(c,8*u,8*u,150*u,H-16*u);
+      var rw=196*u, rx=W-rw-10*u, x2=170*u, mw2=rx-x2-16*u;
+      var hd2=headFit(c,b,mw2,21*u,H-22*u), hh=hd2.lines.length*hd2.size*1.24;
+      headDraw(c,hd2,x2,(H-hh)/2,mw2,"left");
+      c.fillStyle=GOLD; c.fillRect(rx-9*u,12*u,1.6*u,H-24*u);
+      lockupP(c,rx,10*u,24*u,rw);
+      txt(c,"SAMEDI 9 JANVIER 2027  ·  DOUALA",rx,58*u,fitOne(c,"SAMEDI 9 JANVIER 2027  ·  DOUALA",rw,9.5*u,"700",0.3*u),FN,"700",0.3*u);
+      txt(c,"ENTRÉE SUR RÉSERVATION",rx,76*u,8.5*u,GOLDT,"700",0.8*u);
+    }
   }
 
   // formats de publication : photo et message en haut, identité et rendez-vous en bas
